@@ -41,6 +41,9 @@ nav button{border-radius:99px;padding:7px 14px}
 #joaca{position:fixed;inset:0;overflow:auto;background:var(--bg);padding:20px 16px}
 progress{width:100%;accent-color:#1f6b45}
 @media print{#joaca,.card button{display:none!important}}
+.anunt{border-left:6px solid #e0a800;background:#ffd43b22}
+#toast{position:fixed;left:14px;right:14px;bottom:20px;max-width:600px;margin:auto;background:var(--fg);color:var(--bg);padding:12px;border-radius:12px;text-align:center;z-index:9}
+@media print{#toast,#unelte,#carti,#stat{display:none!important}}
 </style>
 </head>
 <body>
@@ -50,14 +53,15 @@ progress{width:100%;accent-color:#1f6b45}
 <p>Intră cu contul de profesor sau de elev.</p>
 <input id="email" type="email" placeholder="Email" required>
 <input id="parola" type="password" placeholder="Parolă" required>
+<label><input type="checkbox" id="vezi"> Arată parola</label>
 <button class="go">Intră</button>
 </form>
 <div id="app" hidden>
 <p id="cine"><span id="rol"></span> <button id="iesi">Ieși</button></p>
 <div id="profesor">
-<details class="card"><summary>Adaugă ceva nou</summary>
+<details class="card" id="panou"><summary>Adaugă ceva nou</summary>
 <form id="adauga">
-<select id="tip" aria-label="Ce adaugi"><option value="cuvant">Cuvânt</option><option value="test">Test</option><option value="link">Link interactiv</option></select>
+<select id="tip" aria-label="Ce adaugi"><option value="cuvant">Cuvinte</option><option value="anunt">Anunț</option><option value="test">Test</option><option value="link">Link interactiv</option></select>
 <input id="a" required>
 <textarea id="linii" rows="5"></textarea>
 <input id="b">
@@ -66,28 +70,41 @@ progress{width:100%;accent-color:#1f6b45}
 <fieldset><legend>Pentru cine?</legend>
 <label><input type="checkbox" id="toti" checked> Toți elevii</label>
 <div id="alegeri"></div></fieldset>
-<button class="go">Publică</button>
+<button class="go" id="publica">Publică</button> <button type="button" id="renunt" hidden>Renunță la editare</button>
 </form></details>
 <details class="card"><summary>Elevii mei</summary>
 <form id="elevnou"><input id="elev" type="email" placeholder="elev@lectii.ro" required><button>Adaugă în listă</button></form>
 <small>Contul și parola se creează separat, în Firebase → Authentication.</small>
 <div id="elevi"></div></details>
+<button id="csv" type="button">Descarcă rezultatele testelor (Excel)</button>
 </div>
+<details class="card" id="unelte"><summary>Contul meu</summary>
+<form id="schimba"><input id="noua" type="password" minlength="8" placeholder="Parolă nouă (minimum 8 caractere)" autocomplete="new-password" required><button>Schimbă parola</button></form></details>
 <div id="stat"></div>
 <p class="bar"><button class="pdf" id="bpdf">Descarcă PDF</button> <button class="go" id="bpoze">Salvează ca poze</button></p>
 <nav id="file"></nav>
 <input id="cauta" type="search" placeholder="Caută">
 <button id="joc">Exersează cuvintele</button>
+<button id="carti">Cartonașe</button>
 <main id="lista"></main>
 </div>
 <div id="poze" hidden></div>
 <div id="joaca" hidden></div>
+<div id="toast" role="status" hidden></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
+const ic = document.createElement("canvas");
+ic.width = ic.height = 180;
+const g = ic.getContext("2d");
+["#a3192e", "#ffffff", "#1f6b45"].forEach((culoare, n) => { g.fillStyle = culoare; g.fillRect(0, n * 60, 180, 60); });
+const pictograma = document.createElement("link");
+pictograma.rel = "apple-touch-icon"; pictograma.href = ic.toDataURL();
+document.head.append(pictograma);
+
 firebase.initializeApp({
   apiKey: "AIzaSyC5ZLXkk2GovKkg2XBNz4amsJYU5Tzxz1c",
   authDomain: "maghiaralectii.firebaseapp.com",
@@ -108,6 +125,31 @@ function el(tag, text, cls) {
 }
 const eroare = () => $("msg").textContent = "Nu a mers. Verifică internetul și regulile din Firebase.";
 
+let cronometru, editez = null;
+function anunta(t) {
+  $("toast").textContent = t; $("toast").hidden = false;
+  clearTimeout(cronometru);
+  cronometru = setTimeout(() => $("toast").hidden = true, 3500);
+}
+function gataEditarea() {
+  editez = null;
+  $("adauga").reset(); $("tip").disabled = false; campuri();
+  $("alegeri").querySelectorAll("input").forEach(i => i.checked = false);
+  $("publica").textContent = "Publică"; $("renunt").hidden = true;
+}
+function editeaza(c) {
+  gataEditarea();
+  editez = c.id;
+  const tip = c.tip || "cuvant", p = c.pentru || ["toti"];
+  $("tip").value = tip; $("tip").disabled = true; campuri();
+  $("a").value = tip === "cuvant" ? c.lectie : c.titlu;
+  $("linii").value = tip === "cuvant" ? c.ro + " = " + c.hu : (c.intrebari || []).map(q => q.i + " = " + q.r).join("\n");
+  $("b").value = c.detalii || ""; $("url").value = c.url || ""; $("data").value = c.data || "";
+  $("toti").checked = p.includes("toti");
+  $("alegeri").querySelectorAll("input").forEach(i => i.checked = p.includes(i.value));
+  $("publica").textContent = "Salvează modificarea"; $("renunt").hidden = false;
+  $("panou").open = true; $("panou").scrollIntoView();
+}
 function buton(text, f, cls) {
   const b = el("button", text, cls);
   b.type = "button"; b.onclick = f;
@@ -170,7 +212,7 @@ function card(c, mod) {
     d.append(el("div", c.ro), el("div", c.hu, "hu"));
     if (mod !== null) d.append(buton("🔊 Ascultă", () => spune(c.hu)));
   } else {
-    d.append(el("strong", (tip === "test" ? "Test: " : "") + c.titlu));
+    d.append(el("strong", ({ test: "Test: ", anunt: "Anunț: " }[tip] || "") + c.titlu));
     if (c.data) d.append(el("small", "Data: " + c.data.split("-").reverse().join(".")));
     if (c.detalii) d.append(el("div", c.detalii));
     if (/^https?:\/\//i.test(c.url || "")) {
@@ -195,6 +237,7 @@ function card(c, mod) {
   if (mod) {
     const p = c.pentru || ["toti"];
     d.append(el("small", "Pentru: " + (p.includes("toti") ? "toți" : p.join(", "))),
+      buton("Editează", () => editeaza(c)),
       buton("Șterge", () => confirm("Ștergi?") && col.doc(c.id).delete().catch(eroare), "del"));
   }
   return d;
@@ -208,8 +251,8 @@ function vizibile() {
 
 function umple(tinta, lista, cuSterge) {
   let grup;
-  const nume = c => (c.tip || "cuvant") === "cuvant" ? c.lectie : c.tip === "test" ? "Teste" : "Linkuri";
-  [...lista].sort((x, y) => nume(x).localeCompare(nume(y), "ro") || x.creat - y.creat).forEach(c => {
+  const nume = c => (c.tip || "cuvant") === "cuvant" ? c.lectie : c.tip === "test" ? "Teste" : c.tip === "anunt" ? "Anunțuri" : "Linkuri";
+  [...lista].sort((x, y) => (y.tip === "anunt") - (x.tip === "anunt") || nume(x).localeCompare(nume(y), "ro") || x.creat - y.creat).forEach(c => {
     if (nume(c) !== grup) tinta.append(el("h2", grup = nume(c)));
     tinta.append(card(c, cuSterge));
   });
@@ -225,7 +268,7 @@ function arata() {
     return d;
   }));
   if (!v.length) $("lista").append(el("p", "Nimic aici încă."));
-  $("file").replaceChildren(...[["tot","Tot"],["cuvant","Cuvinte"],["test","Teste"],["link","Linkuri"]].map(([k, n]) => {
+  $("file").replaceChildren(...[["tot","Tot"],["anunt","Anunțuri"],["cuvant","Cuvinte"],["test","Teste"],["link","Linkuri"]].map(([k, n]) => {
     const b = el("button", n);
     b.setAttribute("aria-pressed", k === filtru);
     b.onclick = () => { filtru = k; arata(); };
@@ -255,7 +298,7 @@ $("toti").onchange = () => { if ($("toti").checked) $("alegeri").querySelectorAl
 function campuri() {
   const t = $("tip").value;
   $("a").placeholder = t === "cuvant" ? "Lecția (ex: Salutări)" : "Titlu";
-  $("linii").hidden = t === "link";
+  $("linii").hidden = t === "link" || t === "anunt";
   $("linii").required = t === "cuvant";
   $("linii").placeholder = t === "cuvant" ? "Un cuvânt pe rând:\ncasă = ház\nmulțumesc = köszönöm"
     : "O întrebare pe rând:\nCum se spune „apă”? = víz";
@@ -273,8 +316,9 @@ $("adauga").onsubmit = async e => {
   e.preventDefault();
   const tip = $("tip").value, pentru = $("toti").checked ? ["toti"] : alesi();
   if (!pentru.length) return alert("Alege cel puțin un elev sau „Toți elevii”.");
-  const randuri = tip === "link" ? [] : $("linii").value.split("\n").map(x => x.trim()).filter(Boolean)
+  const randuri = tip === "link" || tip === "anunt" ? [] : $("linii").value.split("\n").map(x => x.trim()).filter(Boolean)
     .map(x => x.split("=").map(y => y.trim()));
+  if (editez && tip === "cuvant" && randuri.length !== 1) return alert("La editare lasă un singur rând.");
   if (randuri.some(x => x.length !== 2 || !x[0] || !x[1])) return alert("Fiecare rând trebuie să fie: ceva = răspuns");
   const a = $("a").value.trim(), comun = { tip, pentru };
   const noi = tip === "cuvant"
@@ -282,11 +326,16 @@ $("adauga").onsubmit = async e => {
     : [{ ...comun, titlu: a, detalii: $("b").value.trim(), url: $("url").value.trim(), creat: Date.now(),
         data: tip === "test" ? $("data").value : "", intrebari: randuri.map(([i, r]) => ({ i, r })) }];
   try {
-    const lot = db.batch();
-    noi.forEach(x => lot.set(col.doc(), x));
-    await lot.commit();
-    $("linii").value = $("b").value = $("url").value = "";
-    alert("Publicat!");
+    if (editez) {
+      const { creat, ...date } = noi[0];
+      await col.doc(editez).update(date);
+    } else {
+      const lot = db.batch();
+      noi.forEach(x => lot.set(col.doc(), x));
+      await lot.commit();
+    }
+    anunta(editez ? "Modificarea a fost salvată." : "Publicat.");
+    gataEditarea();
   } catch (err) { eroare(); }
 };
 $("elevnou").onsubmit = e => {
@@ -300,6 +349,45 @@ $("joc").onclick = () => {
   const c = vizibile().filter(x => (x.tip || "cuvant") === "cuvant");
   if (!c.length) return alert("Nu există cuvinte de exersat.");
   ruleaza("Scrie în maghiară", c.sort(() => Math.random() - .5).slice(0, 10).map(x => ({ i: x.ro, r: x.hu })));
+};
+
+$("renunt").onclick = gataEditarea;
+$("vezi").onchange = () => $("parola").type = $("vezi").checked ? "text" : "password";
+
+$("carti").onclick = () => {
+  const c = vizibile().filter(x => (x.tip || "cuvant") === "cuvant").sort(() => Math.random() - .5);
+  if (!c.length) return anunta("Nu există cuvinte de exersat.");
+  let n = 0, intors = false;
+  const cutie = $("joaca");
+  function pas() {
+    const d = el("div", "", "card");
+    d.append(el("small", (n + 1) + " din " + c.length), el("h2", c[n].ro),
+      el("p", intors ? c[n].hu : "?", "hu"),
+      buton(intors ? "Ascultă" : "Întoarce", () => { if (intors) spune(c[n].hu); else { intors = true; pas(); } }),
+      buton("Următorul", () => { n = (n + 1) % c.length; intors = false; pas(); }, "go"),
+      buton("Închide", () => cutie.hidden = true));
+    cutie.replaceChildren(d);
+    cutie.hidden = false;
+  }
+  pas();
+};
+
+$("csv").onclick = () => {
+  if (!rez.length) return anunta("Nu există rezultate încă.");
+  const celula = v => '"' + String(v).replace(/^[=+\-@]/, "'$&").replace(/"/g, '""') + '"';
+  const randuri = [["Test", "Elev", "Corecte", "Total", "Data"], ...rez.map(x =>
+    [(items.find(c => c.id === x.test) || {}).titlu || "Test șters", x.email, x.corecte, x.total, new Date(x.creat).toLocaleDateString("ro-RO")])];
+  const a = el("a");
+  a.href = URL.createObjectURL(new Blob(["\ufeff" + randuri.map(l => l.map(celula).join(";")).join("\r\n")], { type: "text/csv" }));
+  a.download = "rezultate-maghiara.csv";
+  a.click();
+};
+
+$("schimba").onsubmit = e => {
+  e.preventDefault();
+  auth.currentUser.updatePassword($("noua").value)
+    .then(() => { $("noua").value = ""; anunta("Parola a fost schimbată."); })
+    .catch(x => alert(x.code === "auth/requires-recent-login" ? "Ieși din cont, intră din nou și încearcă iar." : "Parola nu s-a putut schimba."));
 };
 
 $("bpdf").onclick = () => print();
@@ -335,6 +423,8 @@ auth.onAuthStateChanged(u => {
   $("poze").hidden = true;
   $("msg").textContent = "";
   $("parola").value = "";
+  gataEditarea();
+  $("noua").value = "";
   arata(); arataElevi();
   if (!u) return;
   $("rol").textContent = prof ? "Cont de profesor" : "Cont de elev: " + u.email;
