@@ -2,454 +2,661 @@
 <html lang="ro">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Maghiară">
-<title>Lecții de maghiară</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="FC Random">
+<title>FIFA/FC Randomize Team Selector</title>
+<meta name="claude:search" content="Generator aleatoriu de echipe de fotbal pentru FC 26, sezonul 2025/26. Alegi o ligă sau o competiție europeană și doi jucători primesc câte o echipă la întâmplare. Arată ca o tablă de meci pe gazon.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef4f0;--card:#fff;--fg:#14261d;--line:#d3e0d8;--red:#a3192e;--green:#17633f;color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1713;--card:#19241e;--fg:#edf4ef;--line:#2f4238;--red:#ff8b97;--green:#84d6a8}}
-*{box-sizing:border-box}
-body{margin:0 auto;max-width:640px;padding:0 14px 40px;background:var(--bg);color:var(--fg);font:17px/1.5 system-ui,sans-serif}
-header{background:#8f1428;color:#fff;margin:0 -14px 14px;padding:20px 16px 16px;border-bottom:8px solid #1f6b45;font:700 1.8rem Georgia,serif}
-input,select,textarea,button{font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
-input:not([type=checkbox]),select,textarea{width:100%;margin-bottom:8px}
-button{cursor:pointer}
-.go{background:#1f6b45;color:#fff;border:0}.pdf{background:#ffd43b;color:#222;border:0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0;overflow-wrap:anywhere}
-.test{border-left:6px solid var(--red)}.link{border-left:6px solid var(--green)}
-.hu{color:var(--green);font-weight:700;font-size:1.2rem}
-h2{font:700 1.3rem Georgia,serif;color:var(--red);margin:22px 0 4px}
-a{color:var(--green);font-weight:700}
-small{display:block;opacity:.75}
-nav{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 8px}
-nav button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
-fieldset{border:1px solid var(--line);border-radius:10px;margin:0 0 8px}
-label{display:block;padding:4px 0}
-[hidden]{display:none!important}
-#poze{position:fixed;inset:0;overflow:auto;background:var(--bg);padding:16px}
-#poze img{width:100%;margin-top:12px}
-@media print{form,details,nav,.bar,#cine,#joc,.del,#cauta,#poze{display:none!important}:root{--bg:#fff;--card:#fff;--fg:#000;--red:#a3192e;--green:#17633f}}
-header{border-radius:0 0 22px 22px;box-shadow:0 8px 20px #0003}
-header small{font:400 .95rem system-ui;opacity:.9}
-.card{box-shadow:0 2px 8px #0000000f}
-.card button{margin:8px 8px 0 0;padding:6px 12px}
-nav{position:sticky;top:0;background:var(--bg);padding:8px 0;margin-top:6px}
-nav button{border-radius:99px;padding:7px 14px}
-#stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
-#stat div{text-align:center;margin:0}#stat b{display:block;font-size:1.6rem;color:var(--green)}
-#joaca{position:fixed;inset:0;overflow:auto;background:var(--bg);padding:20px 16px}
-progress{width:100%;accent-color:#1f6b45}
-@media print{#joaca,.card button{display:none!important}}
-.anunt{border-left:6px solid #e0a800;background:#ffd43b22}
-#toast{position:fixed;left:14px;right:14px;bottom:20px;max-width:600px;margin:auto;background:var(--fg);color:var(--bg);padding:12px;border-radius:12px;text-align:center;z-index:9}
-@media print{#toast,#unelte,#carti,#stat{display:none!important}}
+:root{box-sizing:border-box;color-scheme:light;--bg:#e8f1e6;--card:#fff;--ink:#0f2a1d;--line:#b7cdb5;--go:#ffd21f;--goink:#1c1600;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c2318;--card:#153526;--ink:#eef7ec;--line:#2f5a42}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c2318;--card:#153526;--ink:#eef7ec;--line:#2f5a42}
+*{box-sizing:inherit}
+body{min-height:100vh;background:var(--bgi,none) fixed,var(--bg)}
+:root[data-tema=baieti]{color-scheme:dark;--bg:#04263a;--bgi:linear-gradient(160deg,#0a5e80,#04263a 70%);--card:#0a3c55;--ink:#eafcff;--line:#1b7f9e;--go:#22e0ff;--goink:#002630}
+:root[data-tema=fete]{color-scheme:light;--bg:#f6e3fb;--bgi:linear-gradient(160deg,#ffd0e8,#ead6ff 55%,#cdb6fa);--card:#fff6fd;--ink:#3d1150;--line:#d69be6;--go:#c02a9e;--goink:#fff}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header h1{margin:0}
+#gear{font-size:24px;border-radius:50%;width:48px;height:48px;padding:0;flex:none}
+dialog{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:12px;width:min(92vw,380px)}
+dialog::backdrop{background:#0008}
+#ok{width:100%;margin-top:14px}
+:root[data-tema=noapte]{color-scheme:dark;--bg:#0b1630;--card:#172647;--ink:#eef2ff;--line:#34497a;--go:#7cc4ff;--goink:#06152b}
+:root[data-tema=neon]{color-scheme:dark;--bg:#17082b;--card:#28104a;--ink:#f7eaff;--line:#7b35c4;--go:#3dffd0;--goink:#062019}
+:root[data-tema=rosu]{color-scheme:dark;--bg:#3a0a12;--card:#58121e;--ink:#fff0f0;--line:#99333f;--go:#fff;--goink:#58121e}
+:root[data-tema=alb]{color-scheme:light;--bg:#f3f4f6;--card:#fff;--ink:#111827;--line:#c8cdd6;--go:#1d4ed8;--goink:#fff}
+label{display:block;margin-top:10px}
+select,.fld,#k1,#k2{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:7px;font:inherit}
+.ch{margin:8px 0 0;font-weight:700;border-top:1px solid var(--line);padding-top:8px}
+.ch:empty{display:none}
+#vm[hidden],#vt[hidden],#vc[hidden],#va[hidden],#out[hidden],#onJoin[hidden],#accOut[hidden],#accYes[hidden]{display:none}
+#accList button{display:block;width:100%;margin-bottom:6px}
+#onBox button{margin:0 6px 6px 0}
+#lshare{width:100%;margin-top:8px}
+.wide{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card)}
+th,td{border:1px solid var(--line);padding:5px;text-align:center}
+.gol{display:inline-block;width:64px;border:1px solid var(--line);border-radius:6px;margin-right:6px;padding:6px}
+#lstart{width:100%;margin-top:10px;background:var(--go);color:var(--goink);font-weight:700}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+textarea{display:block;width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px}
+#size{margin-bottom:6px}
+#start{width:100%;margin-top:10px;background:var(--go);color:var(--goink);font-weight:700}
+.duel{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:4px 10px 10px;margin-bottom:8px}
+.duel p{margin:8px 0 4px}
+.duel button{margin-right:6px}
+.sc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+.sc input{border:1px solid var(--line);border-radius:6px;background:var(--card);font-size:28px;padding:6px}
+#save{width:100%}
+#save:disabled{opacity:.5}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.35 "Barlow Condensed","Arial Narrow",sans-serif}
+main{max-width:640px;margin:auto;padding:16px}
+h1{font-size:34px;margin:0 0 12px}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+h2{font-size:18px;margin:14px 0 6px}
+button,input{font:inherit;color:inherit}
+button{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.meci{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--line);border-radius:10px;background:var(--card);margin:18px 0 10px}
+.p{padding:12px;text-align:center;min-width:0}
+.p+.p{border-left:2px solid var(--line)}
+input{width:100%;text-align:center;background:none;border:0;border-bottom:1px dashed var(--line);border-radius:0}
+.e{font-size:30px;font-weight:700;line-height:1.05;min-height:110px;display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere}
+#go{width:100%;background:var(--go);color:var(--goink);border:0;font-size:28px;font-weight:700;padding:14px}
+#go:disabled{opacity:.6}
+ul{columns:2;padding-left:18px}
+summary{cursor:pointer;margin-top:14px}
 </style>
 </head>
 <body>
-<header>Lecții de maghiară<small style="display:block">Tanuljunk magyarul! Să învățăm maghiară!</small></header>
-<p id="msg" role="status"></p>
-<form id="login" class="card">
-<p>Intră cu contul de profesor sau de elev.</p>
-<input id="email" type="email" placeholder="Email" required>
-<input id="parola" type="password" placeholder="Parolă" required>
-<label><input type="checkbox" id="vezi"> Arată parola</label>
-<button class="go">Intră</button>
-</form>
+<main>
+<section id="intro">
+<h1>⚽ FIFA/FC Randomize Team Selector</h1>
+<p>Nu vă mai certați pe echipe. Alegeți o ligă, apăsați un buton și jucați.</p>
+<ul style="columns:1">
+<li>FIFA 21, FIFA 22, FIFA 23, FC 24, FC 25, FC 26 și FC 27: cluburi și naționale, masculin și feminin</li>
+<li>Meci 1 contra 1, turneu și campionat</li>
+<li>Echipe echilibrate, filtru de stele și veto</li>
+<li>Provocări pentru meci, scor și istoric</li>
+</ul>
+<h2>Cum se joacă</h2>
+<ol>
+<li>Scrieți numele jucătorilor.</li>
+<li>Alegeți secțiunea și reglați opțiunile din ⚙️.</li>
+<li>Apăsați „Trage echipele”.</li>
+</ol>
+<button id="enter" style="width:100%;background:var(--go);color:var(--goink);font-size:26px;font-weight:700;padding:14px">Deschide aplicația</button>
+</section>
+<section id="games" hidden>
+<h1>Alege jocul</h1>
+<div style="display:grid;gap:10px">
+<button id="g27" style="background:var(--go);color:var(--goink);font-weight:700">FC 27</button>
+<button id="g26" style="background:var(--go);color:var(--goink);font-weight:700">FC 26</button>
+<button id="g25" style="background:var(--go);color:var(--goink);font-weight:700">FC 25</button>
+<button id="g24" style="background:var(--go);color:var(--goink);font-weight:700">FC 24</button>
+<button id="g23" style="background:var(--go);color:var(--goink);font-weight:700">FIFA 23</button>
+<button id="g22" style="background:var(--go);color:var(--goink);font-weight:700">FIFA 22</button>
+<button id="g21" style="background:var(--go);color:var(--goink);font-weight:700">FIFA 21</button>
+</div>
+</section>
 <div id="app" hidden>
-<p id="cine"><span id="rol"></span> <button id="iesi">Ieși</button></p>
-<div id="profesor">
-<details class="card" id="panou"><summary>Adaugă ceva nou</summary>
-<form id="adauga">
-<select id="tip" aria-label="Ce adaugi"><option value="cuvant">Cuvinte</option><option value="anunt">Anunț</option><option value="test">Test</option><option value="link">Link interactiv</option></select>
-<input id="a" required>
-<textarea id="linii" rows="5"></textarea>
-<input id="b">
-<input id="url" type="url" placeholder="Link (https://…)">
-<label id="ld">Data testului<input id="data" type="date"></label>
-<fieldset><legend>Pentru cine?</legend>
-<label><input type="checkbox" id="toti" checked> Toți elevii</label>
-<div id="alegeri"></div></fieldset>
-<button class="go" id="publica">Publică</button> <button type="button" id="renunt" hidden>Renunță la editare</button>
-</form></details>
-<details class="card"><summary>Elevii mei</summary>
-<form id="elevnou"><input id="elev" type="email" placeholder="elev@lectii.ro" required><button>Adaugă în listă</button></form>
-<small>Contul și parola se creează separat, în Firebase → Authentication.</small>
-<div id="elevi"></div></details>
-<button id="csv" type="button">Descarcă rezultatele testelor (Excel)</button>
+<button id="back">← Alt joc</button>
+<header><h1 id="ttl">FIFA/FC Randomize Team Selector – FC 26</h1><button id="gear" aria-label="Setări">⚙️</button></header>
+<div id="nav"></div>
+<div class="tabs"><button id="tm" aria-pressed="true">Meci</button><button id="tt" aria-pressed="false">Turneu</button><button id="tc" aria-pressed="false">Campionat</button><button id="ta" aria-pressed="false">All-time</button></div>
+<div id="vm">
+<div class="meci">
+<div class="p"><input id="n1" aria-label="Numele primului jucător" value="Player 1"><div class="e" id="e1">?</div><small class="st" id="s1"></small><br><small id="c1"></small><p class="ch" id="ch1" aria-live="polite"></p><button id="v1" hidden>Veto</button></div>
+<div class="p"><input id="n2" aria-label="Numele celui de-al doilea jucător" value="Player 2"><div class="e" id="e2">?</div><small class="st" id="s2"></small><br><small id="c2"></small><p class="ch" id="ch2" aria-live="polite"></p><button id="v2" hidden>Veto</button></div>
 </div>
-<details class="card" id="unelte"><summary>Contul meu</summary>
-<form id="schimba"><input id="noua" type="password" minlength="8" placeholder="Parolă nouă (minimum 8 caractere)" autocomplete="new-password" required><button>Schimbă parola</button></form></details>
-<div id="stat"></div>
-<p class="bar"><button class="pdf" id="bpdf">Descarcă PDF</button> <button class="go" id="bpoze">Salvează ca poze</button></p>
-<nav id="file"></nav>
-<input id="cauta" type="search" placeholder="Caută">
-<button id="joc">Exersează cuvintele</button>
-<button id="carti">Cartonașe</button>
-<main id="lista"></main>
+<button id="go">Trage echipele</button>
+<h2>Scorul meciului</h2>
+<div class="sc"><input id="g1" type="number" min="0" max="99" inputmode="numeric" aria-label="Goluri Player 1" placeholder="0"><input id="g2" type="number" min="0" max="99" inputmode="numeric" aria-label="Goluri Player 2" placeholder="0"></div>
+<button id="save" disabled>Salvează meciul</button>
+<p id="tot"></p>
+<details><summary>Istoric meciuri</summary><ol id="hist" reversed></ol><button id="undo">Șterge ultimul meci</button> <button id="wipe">Șterge tot</button></details>
 </div>
-<div id="poze" hidden></div>
-<div id="joaca" hidden></div>
-<div id="toast" role="status" hidden></div>
-
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<div id="vt" hidden><h2 id="src"></h2>
+<label>Jucători<select id="size"><option>4</option><option>8</option></select></label>
+<label>Nume (câte unul pe rând)<textarea id="names" rows="4"></textarea></label>
+<button id="start">Începe turneul</button>
+<div id="br" aria-live="polite"></div></div>
+<div id="vc" hidden><h2>Campionat online, cu cod</h2>
+<div id="accOut"><p>Cu un cont, campionatele te urmează pe orice telefon.</p>
+<label>Email<input id="accMail" class="fld" type="email" autocomplete="email"></label>
+<label>Parolă (minimum 6 caractere)<input id="accPass" class="fld" type="password" autocomplete="current-password"></label>
+<div id="accBtns"><button id="accIn">Intră în cont</button> <button id="accNew">Creează cont</button> <button id="accReset">Am uitat parola</button></div></div>
+<div id="accYes" hidden><p id="accWho"></p><button id="accExit">Ieși din cont</button><h2>Campionatele mele</h2><div id="accList"></div></div>
+<p id="accMsg" aria-live="polite"></p>
+<div id="onJoin"><label>Numele tău<input id="onName" class="fld" maxlength="20"></label>
+<button id="onNew">Creează campionat</button>
+<label>Codul primit<input id="onCode" class="fld" maxlength="6" autocapitalize="characters" autocomplete="off"></label>
+<button id="onEnter">Intră în campionat</button></div>
+<p id="onMsg" aria-live="polite"></p><div id="onBox"></div>
+<h2>Campionat pe un singur telefon</h2><h2 id="src2"></h2>
+<label>Nume (3–8, câte unul pe rând)<textarea id="lnames" rows="4"></textarea></label>
+<label>Meciuri<select id="legs"><option value="1">Doar tur</option><option value="2">Tur și retur</option></select></label>
+<button id="lstart">Începe campionatul</button>
+<button id="lshare">Trimite clasamentul în grup</button>
+<div id="lg" aria-live="polite"></div></div>
+<div id="va" hidden><h2>Clasament all-time</h2><div id="at"></div>
+<button id="ashare">Trimite în grup</button> <button id="awipe">Resetează</button></div>
+<div id="out" hidden><p id="msg" aria-live="polite"></p><textarea id="txt" rows="6" readonly aria-label="Textul de trimis"></textarea></div>
+<dialog id="dlg" aria-label="Setări"><form method="dialog"><h2>Setări</h2>
+<label>Echipe<select id="gen"><option value="baieti">👦 Băieți</option><option value="fete">👧 Fete</option></select></label>
+<label>Afișare<select id="mod"><option value="instant">Instant</option><option value="rotire">Cu rotire</option><option value="suspans">Cu suspans</option></select></label>
+<label>Viteza rotirii<select id="viteza"><option value="40">Rapidă</option><option value="80">Normală</option><option value="180">Lentă</option></select></label>
+<label><span id="l1">Player 1</span>: a câta extragere e finală (1–100)<input id="k1" type="number" min="1" max="100" inputmode="numeric"></label><label><span id="l2">Player 2</span>: a câta extragere e finală (1–100)<input id="k2" type="number" min="1" max="100" inputmode="numeric"></label>
+<label>Provocări<select id="prov"><option value="nu">Dezactivate</option><option value="da">Activate</option></select></label>
+<label>Echipe echilibrate (după stele)<select id="ech"><option value="nu">Dezactivate</option><option value="da">Activate</option></select></label>
+<label>Design<select id="tema"><option value="auto">Automat (după echipe)</option><option value="gazon">Gazon</option><option value="noapte">Noapte</option><option value="neon">Neon</option><option value="rosu">Derby roșu</option><option value="alb">Clasic alb</option></select></label>
+<label>Stele minime<select id="smin"><option value="0.5" selected>0.5 ★</option><option value="1">1 ★</option><option value="1.5">1.5 ★</option><option value="2">2 ★</option><option value="2.5">2.5 ★</option><option value="3">3 ★</option><option value="3.5">3.5 ★</option><option value="4">4 ★</option><option value="4.5">4.5 ★</option><option value="5">5 ★</option></select></label>
+<label>Stele maxime<select id="smax"><option value="0.5">0.5 ★</option><option value="1">1 ★</option><option value="1.5">1.5 ★</option><option value="2">2 ★</option><option value="2.5">2.5 ★</option><option value="3">3 ★</option><option value="3.5">3.5 ★</option><option value="4">4 ★</option><option value="4.5">4.5 ★</option><option value="5" selected>5 ★</option></select></label>
+<label>Veto (o dată pe tragere)<select id="veto"><option value="nu">Dezactivat</option><option value="da">Activat</option></select></label>
+<button id="ok">Gata</button></form></dialog>
+<details><summary id="sum"></summary><ul id="list"></ul></details>
+</div>
+</main>
 <script>
-const ic = document.createElement("canvas");
-ic.width = ic.height = 180;
-const g = ic.getContext("2d");
-["#a3192e", "#ffffff", "#1f6b45"].forEach((culoare, n) => { g.fillStyle = culoare; g.fillRect(0, n * 60, 180, 60); });
-const pictograma = document.createElement("link");
-pictograma.rel = "apple-touch-icon"; pictograma.href = ic.toDataURL();
-document.head.append(pictograma);
+const G={"Competiții europene":{
+"Champions League":"Arsenal,Liverpool,Manchester City,Chelsea,Tottenham,Newcastle,Real Madrid,Barcelona,Atlético Madrid,Athletic Club,Villarreal,Inter,Napoli,Juventus,Atalanta,Bayern München,Borussia Dortmund,Bayer Leverkusen,Eintracht Frankfurt,Paris Saint-Germain,Marseille,Monaco,PSV,Ajax,Benfica,Sporting CP,Club Brugge,Union Saint-Gilloise,Galatasaray,Olympiacos,Slavia Praga,Copenhaga,Bodø/Glimt,Pafos,Qarabağ,Kairat Almaty",
+"Europa League":"Aston Villa,Nottingham Forest,Real Betis,Celta Vigo,Roma,Bologna,Stuttgart,Freiburg,Lille,Lyon,Nice,Porto,Braga,Feyenoord,Utrecht,Go Ahead Eagles,Genk,Celtic,Rangers,Fenerbahçe,PAOK,Panathinaikos,FCSB,Ludogorets,Ferencváros,Red Bull Salzburg,Sturm Graz,Basel,Young Boys,Viktoria Plzeň,Dinamo Zagreb,Steaua Roșie Belgrad,Midtjylland,Brann,Malmö,Maccabi Tel Aviv",
+"Conference League":"Crystal Palace,Rayo Vallecano,Fiorentina,Mainz,Strasbourg,AZ Alkmaar,Sparta Praga,Sigma Olomouc,Rapid Viena,Aberdeen,Shamrock Rovers,Shelbourne,Legia Varșovia,Lech Poznań,Raków,Jagiellonia,Universitatea Craiova,AEK Atena,AEK Larnaca,Omonia,Samsunspor,Șahtior Donețk,Dinamo Kiev,Slovan Bratislava,Rijeka,Zrinjski,Celje,KuPS,Häcken,Breiðablik,Noah,Shkëndija,Drita,Lincoln Red Imps,Hamrun Spartans,Lausanne"},
+"Ligi":{
+"Premier League":"Arsenal,Aston Villa,Bournemouth,Brentford,Brighton,Burnley,Chelsea,Crystal Palace,Everton,Fulham,Leeds,Liverpool,Manchester City,Manchester United,Newcastle,Nottingham Forest,Sunderland,Tottenham,West Ham,Wolves",
+"Championship":"Birmingham,Blackburn,Bristol City,Charlton,Coventry,Derby,Hull,Ipswich,Leicester,Middlesbrough,Millwall,Norwich,Oxford United,Portsmouth,Preston,QPR,Sheffield United,Sheffield Wednesday,Southampton,Stoke,Swansea,Watford,West Brom,Wrexham",
+"La Liga":"Alavés,Athletic Club,Atlético Madrid,Barcelona,Celta Vigo,Elche,Espanyol,Getafe,Girona,Levante,Mallorca,Osasuna,Rayo Vallecano,Real Betis,Real Madrid,Real Oviedo,Real Sociedad,Sevilla,Valencia,Villarreal",
+"Serie A":"Atalanta,Bologna,Cagliari,Como,Cremonese,Fiorentina,Genoa,Inter,Juventus,Lazio,Lecce,Milan,Napoli,Parma,Pisa,Roma,Sassuolo,Torino,Udinese,Verona",
+"Bundesliga":"Augsburg,Bayer Leverkusen,Bayern München,Borussia Dortmund,Mönchengladbach,Eintracht Frankfurt,Freiburg,Hamburg,Heidenheim,Hoffenheim,Köln,RB Leipzig,Mainz,St. Pauli,Stuttgart,Union Berlin,Werder Bremen,Wolfsburg",
+"2. Bundesliga":"Arminia Bielefeld,Bochum,Eintracht Braunschweig,Darmstadt,Dynamo Dresden,Fortuna Düsseldorf,Elversberg,Greuther Fürth,Hannover 96,Hertha Berlin,Kaiserslautern,Karlsruhe,Holstein Kiel,Magdeburg,Nürnberg,Paderborn,Preußen Münster,Schalke 04",
+"Ligue 1":"Angers,Auxerre,Brest,Le Havre,Lens,Lille,Lorient,Lyon,Marseille,Metz,Monaco,Nantes,Nice,Paris FC,Paris Saint-Germain,Rennes,Strasbourg,Toulouse",
+"Liga României":"Argeș,Botoșani,CFR Cluj,Csikszereda,Dinamo București,Farul,FCSB,Hermannstadt,Metaloglobus,Oțelul,Petrolul,Rapid București,U Cluj,Unirea Slobozia,Universitatea Craiova,UTA Arad",
+"Eredivisie":"Ajax,AZ Alkmaar,Excelsior,Feyenoord,Fortuna Sittard,Go Ahead Eagles,Groningen,Heerenveen,Heracles,NAC Breda,NEC,PEC Zwolle,PSV,Sparta Rotterdam,Telstar,Twente,Utrecht,Volendam",
+"Liga Portugal":"Alverca,Arouca,AVS,Benfica,Braga,Casa Pia,Estoril,Estrela Amadora,Famalicão,Gil Vicente,Moreirense,Nacional,Porto,Rio Ave,Santa Clara,Sporting CP,Tondela,Vitória Guimarães",
+"Belgia":"Anderlecht,Antwerp,Cercle Brugge,Charleroi,Club Brugge,Dender,Genk,Gent,La Louvière,Mechelen,OH Leuven,Sint-Truiden,Standard Liège,Union Saint-Gilloise,Westerlo,Zulte Waregem",
+"Süper Lig":"Alanyaspor,Antalyaspor,Başakşehir,Beşiktaş,Eyüpspor,Fatih Karagümrük,Fenerbahçe,Galatasaray,Gaziantep,Gençlerbirliği,Göztepe,Kasımpaşa,Kayserispor,Kocaelispor,Konyaspor,Rizespor,Samsunspor,Trabzonspor",
+"Scoția":"Aberdeen,Celtic,Dundee,Dundee United,Falkirk,Hearts,Hibernian,Kilmarnock,Livingston,Motherwell,Rangers,St Mirren",
+"Saudi Pro League":"Al Ahli,Al Ettifaq,Al Fateh,Al Fayha,Al Hazem,Al Hilal,Al Ittihad,Al Khaleej,Al Kholood,Al Najma,Al Nassr,Al Okhdood,Al Qadsiah,Al Riyadh,Al Shabab,Al Taawoun,Damac,Neom",
+"MLS":"Atlanta United,Austin,Charlotte,Chicago Fire,Cincinnati,Colorado Rapids,Columbus Crew,D.C. United,Dallas,Houston Dynamo,Inter Miami,LA Galaxy,LAFC,Minnesota United,Montréal,Nashville,New England,New York City,New York Red Bulls,Orlando City,Philadelphia Union,Portland Timbers,Real Salt Lake,San Diego,San Jose,Seattle Sounders,Sporting Kansas City,St. Louis City,Toronto,Vancouver Whitecaps","League One": "Barnsley,Blackpool,Bolton,Bradford,Burton,Cardiff,Doncaster,Exeter,Huddersfield,Leyton Orient,Lincoln City,Luton,Mansfield,Northampton,Peterborough,Plymouth,Port Vale,Reading,Rotherham,Stevenage,Stockport,Wigan,AFC Wimbledon,Wycombe", "League Two": "Accrington,Barnet,Barrow,Bristol Rovers,Bromley,Cambridge United,Cheltenham,Chesterfield,Colchester,Crawley,Crewe,Fleetwood,Gillingham,Grimsby,Harrogate,MK Dons,Newport County,Notts County,Oldham,Salford,Shrewsbury,Swindon,Tranmere,Walsall", "La Liga 2": "Albacete,Almería,Andorra,Burgos,Cádiz,Castellón,Ceuta,Córdoba,Cultural Leonesa,Deportivo La Coruña,Eibar,Granada,Huesca,Las Palmas,Leganés,Málaga,Mirandés,Racing Santander,Real Sociedad B,Sporting Gijón,Valladolid,Zaragoza", "Serie B": "Avellino,Bari,Carrarese,Catanzaro,Cesena,Empoli,Frosinone,Juve Stabia,Mantova,Modena,Brianza Calcio (Monza),Padova,Palermo,Pescara,Reggiana,Sampdoria,Spezia,Südtirol,Venezia,Virtus Entella", "3. Liga": "Saarbrücken,Schweinfurt,Alemannia Aachen,Energie Cottbus,Erzgebirge Aue,Ingolstadt,Viktoria Köln,Hansa Rostock,Jahn Regensburg,MSV Duisburg,Rot-Weiss Essen,Verl,Ulm,Waldhof Mannheim,Hoffenheim II,1860 München,Havelse,Stuttgart II,Osnabrück,Wehen Wiesbaden", "Ligue 2": "Amiens,Saint-Étienne,Beauleroix FC,Clermont,Dunkerque,Guingamp,Annecy,Grenoble,Laval,Le Mans,Montpellier,Nancy,Pau,Red Star FC,Reims,Rodez,Bastia,Troyes", "Austria": "Blau-Weiß Linz,Red Bull Salzburg,Austria Viena,Grazer AK,LASK,Altach,Rapid Viena,Sturm Graz,Ried,Hartberg,Wolfsberger AC,WSG Tirol", "Elveția": "Young Boys,Basel,Lausanne,Lugano,Luzern,Sion,St. Gallen,Zürich,Grasshopper,Servette,Thun,Winterthur", "Danemarca": "AGF Aarhus,Brøndby,Copenhaga,Midtjylland,Nordsjælland,Fredericia,OB Odense,Randers,Silkeborg,SønderjyskE,Vejle,Viborg", "Suedia": "AIK,Häcken,Degerfors,Djurgården,GAIS,Halmstad,Hammarby,Brommapojkarna,Elfsborg,IFK Göteborg,IFK Norrköping,Värnamo,Sirius,Malmö,Mjällby,Öster", "Norvegia": "Bodø/Glimt,Bryne,Fredrikstad,HamKam,Haugesund,KFUM Oslo,Kristiansund,Molde,Rosenborg,Sandefjord,Sarpsborg 08,Brann,Strømsgodset,Tromsø,Vålerenga,Viking", "Polonia": "Arka Gdynia,Termalica,Cracovia,GKS Katowice,Górnik Zabrze,Jagiellonia,Korona Kielce,Lechia Gdańsk,Lech Poznań,Legia Varșovia,Motor Lublin,Piast Gliwice,Pogoń Szczecin,Radomiak,Raków,Widzew Łódź,Wisła Płock,Zagłębie Lubin", "Irlanda": "Bohemians,Cork City,Derry City,Drogheda,Galway United,Shamrock Rovers,Sligo Rovers,Shelbourne,St Patrick's,Waterford", "Argentina": "Aldosivi,Atlético Tucumán,Argentinos Juniors,Barracas Central,Banfield,Belgrano,Boca Juniors,Central Córdoba,Defensa y Justicia,Deportivo Riestra,Estudiantes,Gimnasia,Godoy Cruz,Huracán,Independiente,Independiente Rivadavia,Instituto,Lanús,Newell's,Platense,Racing Club,River Plate,Rosario Central,San Martín,San Lorenzo,Sarmiento,Talleres,Tigre,Unión,Vélez Sarsfield", "Australia": "Adelaide United,Auckland FC,Brisbane Roar,Central Coast Mariners,Macarthur,Melbourne City,Melbourne Victory,Newcastle Jets,Perth Glory,Sydney FC,Western Sydney,Wellington Phoenix,Western United", "China": "Beijing Guoan,Changchun Yatai,Chengdu Rongcheng,Dalian Yingbo,Henan,Meizhou Hakka,Qingdao Hainiu,Qingdao West Coast,Shandong Taishan,Shanghai Shenhua,Shanghai Port,Shenzhen Peng City,Tianjin,Yunnan Yukun,Wuhan Three Towns,Zhejiang", "India": "Mohun Bagan,Bengaluru,Chennaiyin,East Bengal,Goa,Hyderabad,Jamshedpur,Kerala Blasters,Mohammedan,Mumbai City,NorthEast United,Odisha,Punjab,United Tigers", "Coreea de Sud": "Daegu,Daejeon Hana Citizen,Anyang,Seoul,Gangwon,Gimcheon Sangmu,Gwangju,Jeonbuk,Jeju,Pohang Steelers,Suwon FC,Ulsan", "Restul lumii": "AEK Atena,Al Ain,APOEL,Atlético Nacional,Bahia,Buriram United,Dinamo Kiev,Dinamo Zagreb,Ferencváros,Hajduk Split,HJK Helsinki,Olympiacos,Panathinaikos,PAOK,Qarabağ,Șahtior Donețk,Slavia Praga,Sparta Praga,Universidad Católica,Viktoria Plzeň"}};
+const S={};for(const g in G)for(const k in G[g])S[k]=G[g][k].split(",");
+const inGame=new Set(Object.keys(G["Ligi"]).flatMap(k=>S[k]));
+for(const k in G["Competiții europene"])S[k]=S[k].filter(t=>inGame.has(t));
+const AKA={Inter:"Lombardia FC (Inter)",Milan:"Milano FC (Milan)",Atalanta:"Bergamo Calcio (Atalanta)",Lazio:"Latium (Lazio)"};
+for(const k in S)S[k]=S[k].map(t=>AKA[t]||t);
+const ALL="Toate echipele";const all=o=>[...new Set(Object.values(o).flat())].sort((a,b)=>a.localeCompare(b,"ro"));
+const W={"Women's Super League":"Arsenal,Aston Villa,Brighton,Chelsea,Everton,Leicester City,Liverpool,London City Lionesses,Manchester City,Manchester United,Tottenham,West Ham",
+"Liga F":"Alhama,Athletic Club,Atlético Madrid,Deportivo La Coruña,DUX Logroño,Espanyol,Barcelona,Granada,Levante,Levante Badalona,Madrid CFF,Real Madrid,Real Sociedad,Sevilla,Eibar,Tenerife",
+"Frauen-Bundesliga":"Köln,Nürnberg,Hoffenheim,Bayer Leverkusen,Bayern München,Carl Zeiss Jena,Eintracht Frankfurt,Hamburg,Freiburg,RB Leipzig,Rot-Weiss Essen,Union Berlin,Wolfsburg,Werder Bremen",
+"Arkema Première Ligue":"Saint-Étienne,Dijon,Fleury,Le Havre,Montpellier,Nantes,OL Lyonnes,Marseille,Paris FC,Paris Saint-Germain,Lens,Strasbourg",
+"NWSL":"Angel City,Bay FC,Chicago Stars,Houston Dash,Kansas City Current,Gotham FC,North Carolina Courage,Orlando Pride,Portland Thorns,Racing Louisville,San Diego Wave,Seattle Reign,Utah Royals,Washington Spirit",
+"Restul lumii":"Ajax,Benfica,Glasgow City,Juventus,Roma,Rosengård,Slavia Praga,Zürich"};
+S["Naționale"]="Africa de Sud,Algeria,Anglia,Arabia Saudită,Argentina,Australia,Austria,Belgia,Bosnia și Herțegovina,Brazilia,Canada,Capul Verde,Cehia,Coasta de Fildeș,Columbia,Coreea de Sud,Croația,Curaçao,Danemarca,Ecuador,Egipt,Elveția,Finlanda,Franța,Germania,Ghana,Haiti,Indonezia,Iordania,Irak,Iran,Irlanda,Irlanda de Nord,Islanda,Italia,Japonia,Maroc,Mexic,Norvegia,Noua Zeelandă,Olanda,Panama,Paraguay,Polonia,Portugalia,Qatar,RD Congo,România,Scoția,Senegal,Spania,Statele Unite,Suedia,Tunisia,Turcia,Țara Galilor,Ucraina,Ungaria,Uruguay,Uzbekistan".split(",");let M={...S};M[ALL]=all(M);
+let Fm={};for(const k in W)Fm[k]=W[k].split(",");Fm[ALL]=all(Fm);
+let MENU={baieti:[["General",[ALL,"Naționale"]],...Object.entries(G).map(([g,o])=>[g,Object.keys(o)])],fete:[["General",[ALL]],["Ligi feminine",Object.keys(W)]]};
+let D=M,last=[],V=26;
+const RS={"Premier League":"98777 68777 79988 86877","Championship":"65646 55666 56545 56365 5555","League One":"33322 42243 25222 32332 3313","League Two":"01121 21111 11111 20211 2111",
+"La Liga":"68897 56776 77779 67777","La Liga 2":"46345 43535 54465 42525 55","Serie A":"87676 76988 68865 86766","Serie B":"34443 43345 64633 55463",
+"Bundesliga":"78987 77667 68767 677","2. Bundesliga":"36454 54455 54544 444","3. Liga":"32222 22322 32221 31133","Ligue 1":"66656 76775 76769 766","Ligue 2":"25333 43342 62336 223",
+"Eredivisie":"76374 53433 53742 663","Liga Portugal":"35477 55455 44755 846","Belgia":"65456 46535 54565 3","Süper Lig":"54676 37854 44345 566","Scoția":"47121 44223 62","Saudi Pro League":"65220 77311 72623 515",
+"MLS":"55556 45444 65553 55455 45455 65545","Austria":"36524 35522 42","Elveția":"66454 45325 22","Danemarca":"54664 13442 23","Suedia":"44243 24343 32354 2","Norvegia":"52322 22542 34333 4","Polonia":"22434 43355 33435 423",
+"Liga României":"23414 35312 34424 3","Irlanda":"10100 10110","Argentina":"45655 67553 65566 55665 67635 66456","Australia":"12111 22121 211","China":"41321 11134 41222 2","India":"20001 00001 0100","Coreea de Sud":"34343 32434 35",
+"Restul lumii":"gfefg efgff dgggf gggfg","Naționale":"fgjejfhifjgdghhghdhgghfjigddddffefighghdiefgjdffghjggfhfgfhe"};
+const WS={"Women's Super League":"97797 66788 77","Liga F":"37762 59556 68764 6","Frauen-Bundesliga":"65679 57566 6686","Arkema Première Ligue":"56766 69678 55","NWSL":"76778 77777 7777","Restul lumii":"ggehh fee"};
+const est=new Set();let RM={},RF={};
+for(const[src,str,out,w]of[[M,RS,RM,"m"],[Fm,WS,RF,"f"]])for(const k in str){const c=str[k].replace(/ /g,"");if(c.length!==src[k].length)console.error("LEN",k,c.length,src[k].length);
+src[k].forEach((t,i)=>{const e=c[i]>="a";out[t]=(e?c.charCodeAt(i)-97:+c[i])+1;if(e)est.add(w+t)})}
+const lvl=t=>(C.gen==="fete"?RF:RM)[t];
+function pool(){const[a,b]=[+C.smin,+C.smax].sort((x,y)=>x-y);return D[cur].filter(t=>lvl(t)>=a*2&&lvl(t)<=b*2)}
+const stars=t=>(V<26||(V===27?e27:est).has((C.gen==="fete"?"f":"m")+t)?"★ ≈":"★ ")+lvl(t)/2;
+function near(t){const o=pool().filter(u=>u!==t),d=u=>Math.abs(lvl(u)-lvl(t)),m=Math.max(1,Math.min(...o.map(d)));return o.filter(u=>d(u)<=m)}
+const $=i=>document.getElementById(i);let cur=ALL,timer;
+const rnd=a=>a[Math.random()*a.length|0];
+function pair(){const a=rnd(D[cur]);let b;do b=rnd(D[cur]);while(b===a);return[a,b]}
+function show(p){$("e1").textContent=p[0];$("e2").textContent=p[1]}
+const C={gen:"baieti",mod:"rotire",viteza:80,k1:1,k2:1,prov:"nu",ech:"nu",veto:"nu",smin:"0.5",smax:"5",tema:"auto"};
+try{Object.assign(C,JSON.parse(localStorage.getItem("cfg2")))}catch(e){}
+const PROV=["Gol numai din afara careului","Gol numai din careu","N-ai voie să marchezi din careu cu piciorul slab","Gol numai cu șut finesse","Gol numai din lovitură liberă","Gol numai cu capul","Gol numai din voleu","Zero faulturi tot meciul","Fără portarul titular","Fără cel mai bine cotat jucător","Cel mai slab cotat jucător e titular minimum o repriză","Fără atacanții titulari","Fără mijlocașii centrali titulari","Fără fundașii centrali titulari","Fără sprint în propria jumătate","Fără alunecări","Fără pase în adâncime","Fără centrări","Niciun gol până în minutul 30","Marchează cu un fundaș","Nicio schimbare tot meciul","Toate schimbările la pauză"];
+function spin(){clearTimeout(timer);
+const N=[C.k1,C.k2].map(v=>Math.min(100,Math.max(1,v|0))),slow=C.mod==="suspans";
+const T=C.mod==="instant"?[1,1]:N[0]===1&&N[1]===1?(slow?[28,28]:[18,18]):N;
+const cur2=["",""];let i=0;$("v1").hidden=$("v2").hidden=true;
+if(pool().length<2){$("e1").textContent=$("e2").textContent="?";$("s1").textContent=$("s2").textContent="";$("c1").textContent="Prea puține echipe cu aceste stele în secțiunea asta.";$("go").disabled=false;return}$("go").disabled=true;$("save").disabled=true;
+for(const p of[1,2]){$("c"+p).textContent="";$("ch"+p).textContent=""}
+(function step(){i++;
+for(const x of[0,1]){if(i>T[x])continue;let t;const o=1-x;
+if(C.ech==="da"&&i===T[x]&&(T[o]<i||(o===0&&T[o]===i)))t=rnd(near(cur2[o]));
+else do t=rnd(pool());while(t===cur2[o]);cur2[x]=t;$("e"+(x+1)).textContent=t;$("s"+(x+1)).textContent=stars(t);
+if(C.mod!=="instant"&&N[x]>1)$("c"+(x+1)).textContent=i<T[x]?`Extragerea ${i} din ${N[x]}`:`Finală: extragerea ${N[x]}`}
+if(C.mod==="instant"||i>=Math.max(...T)){$("go").disabled=false;last=cur2.slice();$("save").disabled=false;$("v1").hidden=$("v2").hidden=C.veto!=="da";
+if(C.prov==="da"){const a=rnd(PROV);let b;do b=rnd(PROV);while(b===a);$("ch1").textContent=a;$("ch2").textContent=b}return}
+const left=Math.min(...T.filter(v=>v>=i).map(v=>v-i));
+timer=setTimeout(step,+C.viteza+(slow&&left<8?(8-left)**2*9:0))})()}
+function apply(){document.documentElement.dataset.tema=C.tema==="auto"?C.gen:C.tema;try{localStorage.setItem("cfg2",JSON.stringify(C))}catch(e){}}
+delete C.n;
+for(const k in C){$(k).value=C[k];$(k).onchange=()=>{C[k]=$(k).value;apply();if(k==="gen")menu()}}
+apply();
+function pick(k){cur=k;$("src").textContent=$("src2").textContent=`Echipe din: ${k}`;document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.textContent===k));
+$("sum").textContent=`Vezi echipele din ${k} (${D[k].length})`;
+$("list").replaceChildren(...D[k].map(t=>Object.assign(document.createElement("li"),{textContent:t})));spin()}
+function menu(){D=C.gen==="fete"?Fm:M;$("nav").replaceChildren();
+for(const[g,ks]of MENU[C.gen]){const h=document.createElement("h2"),n=document.createElement("nav");h.textContent=g;
+for(const k of ks){const b=document.createElement("button");b.textContent=k;b.onclick=()=>pick(k);n.append(b)}
+$("nav").append(h,n)}pick(ALL)}
+for(const id of["n1","n2"]){try{const v=localStorage.getItem(id);if(v)$(id).value=v}catch(e){}
+$(id).oninput=()=>{try{localStorage.setItem(id,$(id).value)}catch(e){}}}
+let H=[];try{H=JSON.parse(localStorage.getItem("istoric"))||[]}catch(e){}
+const nume=p=>$("n"+p).value||"Player "+p;
+function istoric(){try{localStorage.setItem("istoric",JSON.stringify(H))}catch(e){}
+const a=H.filter(m=>m.g1>m.g2).length,b=H.filter(m=>m.g2>m.g1).length;
+$("tot").textContent=`Victorii: ${nume(1)} ${a}, ${nume(2)} ${b}. Egaluri: ${H.length-a-b}.`;
+$("hist").replaceChildren(...H.slice().reverse().map(m=>Object.assign(document.createElement("li"),{textContent:`${m.a} (${m.t1}) ${m.g1}-${m.g2} (${m.t2}) ${m.b}, ${m.d}`})))}
+$("save").onclick=()=>{const g=[$("g1").value,$("g2").value];if(g.some(v=>v===""||v<0))return;
+H.push({a:nume(1),b:nume(2),t1:last[0],t2:last[1],g1:+g[0],g2:+g[1],d:new Date().toLocaleDateString("ro-RO")});H[H.length-1].id=rec(nume(1),nume(2),[+g[0],+g[1]]);
+$("g1").value=$("g2").value="";$("save").disabled=true;istoric()};
+$("undo").onclick=()=>{const m=H.pop();if(m)drop(m.id);istoric()};
+let sure;$("wipe").onclick=()=>{if(sure){H=[];istoric()}sure=!sure;$("wipe").textContent=sure?"Sigur? Apasă din nou":"Șterge tot"};
+istoric();
+for(const x of[0,1])$("v"+(x+1)).onclick=()=>{const other=last[1-x];
+const o=(C.ech==="da"?near(other):pool()).filter(t=>t!==other&&t!==last[x]);if(!o.length)return;
+last[x]=rnd(o);$("e"+(x+1)).textContent=last[x];$("s"+(x+1)).textContent=stars(last[x]);$("v"+(x+1)).hidden=true};
+const TABS={tm:"vm",tt:"vt",tc:"vc",ta:"va"};
+for(const id in TABS)$(id).onclick=()=>{for(const k in TABS){$(TABS[k]).hidden=k!==id;$(k).setAttribute("aria-pressed",k===id)}$("out").hidden=true};
+let U=null;try{U=JSON.parse(localStorage.getItem("turneu"))}catch(e){}
+const mk=(tag,txt,fn)=>{const e=document.createElement(tag);e.textContent=txt;if(fn)e.onclick=fn;return e};
+function bracket(){try{localStorage.setItem("turneu",JSON.stringify(U))}catch(e){}
+const box=$("br");box.replaceChildren();if(!U)return;
+const who=i=>`${U.p[i].n} (${U.p[i].t}, ${U.p[i].s})`,n=U.p.length;
+for(let k=0,size=n;size>1;k++,size/=2){box.append(mk("h2",size===2?"Finala":size===4?"Semifinale":"Sferturi"));
+for(let m=0;m<size/2;m++){const a=U.r[k][2*m],b=U.r[k][2*m+1],w=U.r[k+1][m],d=mk("div","");d.className="duel";
+if(a==null||b==null)d.append(mk("p","Se așteaptă rezultatele anterioare."));
+else for(const i of[a,b]){d.append(mk("p",(w===i?"🏆 ":"")+who(i)));
+if(w==null){d.append(mk("button",`Câștigă ${U.p[i].n}`,()=>{U.r[k+1][m]=i;rec(U.p[a].n,U.p[b].n,null,i===a?0:1);bracket()}));
+if(k===0&&C.veto==="da"&&!U.p[i].v)d.append(mk("button","Veto",()=>{const o=U.pool.filter(t=>!U.p.some(q=>q.t===t));if(!o.length)return;const q=U.p[i];q.t=rnd(o);q.s=stars(q.t);q.v=1;bracket()}))}}
+box.append(d)}}
+const c=U.r[U.r.length-1][0];if(c!=null)box.append(mk("h2",`Campion: ${who(c)}`))}
+$("start").onclick=()=>{const n=+$("size").value,all=pool();
+if(all.length<n){U=null;bracket();$("br").textContent="Prea puține echipe. Alege altă secțiune sau lărgește filtrul de stele.";return}
+const mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+let o=mix(all);if(C.ech==="da"){const L=lvl(rnd(all));o.sort((x,y)=>Math.abs(lvl(x)-L)-Math.abs(lvl(y)-L))}
+const teams=mix(o.slice(0,n)),nm=$("names").value.split("\n").map(v=>v.trim()).filter(Boolean);
+const spare=C.ech==="da"?o.filter(t=>Math.abs(lvl(t)-lvl(teams[0]))<=1):o;
+U={p:teams.map((t,i)=>({n:nm[i]||`Jucător ${i+1}`,t,s:stars(t)})),pool:spare,r:[mix([...Array(n).keys()])]};
+for(let z=n/2;z>=1;z/=2)U.r.push(Array(z).fill(null));bracket()};
+bracket();
+let Q=null;try{Q=JSON.parse(localStorage.getItem("campionat"))}catch(e){}
+function table(){const r=Q.p.map(p=>({...p,j:0,v:0,e:0,i:0,gm:0,gp:0,pt:0}));
+for(const m of Q.m){if(!m.g)continue;for(const x of[0,1]){const t=r[m.p[x]],f=m.g[x],c=m.g[1-x];t.j++;t.gm+=f;t.gp+=c;
+if(f>c){t.v++;t.pt+=3}else if(f===c){t.e++;t.pt++}else t.i++}}
+return r.sort((a,b)=>b.pt-a.pt||(b.gm-b.gp)-(a.gm-a.gp)||b.gm-a.gm)}
+function league(){try{localStorage.setItem("campionat",JSON.stringify(Q))}catch(e){}
+const box=$("lg");box.replaceChildren();if(!Q)return;
+const tb=mk("table",""),row=(c,tag)=>{const tr=mk("tr","");tr.append(...c.map(v=>mk(tag,v)));tb.append(tr)};
+row(["Jucător","M","V","E","Î","Gol","Pct"],"th");const R=table();
+for(const t of R)row([t.n,t.j,t.v,t.e,t.i,`${t.gm}:${t.gp}`,t.pt],"td");
+const w=mk("div","");w.className="wide";w.append(tb);box.append(mk("h2","Clasament"),w);
+if(Q.m.every(m=>m.g)){const[a,b]=R,tie=b&&a.pt===b.pt&&a.gm-a.gp===b.gm-b.gp&&a.gm===b.gm;
+box.append(mk("h2",tie?"Egalitate perfectă pe primul loc":`🏆 Campion: ${a.n} (${a.t})`))}
+box.append(mk("h2","Meciuri"));
+for(const m of Q.m){const[a,b]=m.p.map(i=>Q.p[i]),d=mk("div","");d.className="duel";
+d.append(mk("p",`${a.n} (${a.t}, ${a.s}) vs ${b.n} (${b.t}, ${b.s})`));
+if(m.g)d.append(mk("p",`Scor: ${m.g[0]}-${m.g[1]}`),mk("button","Corectează",()=>{drop(m.id);m.g=null;league()}));
+else{const f=[a,b].map(q=>{const i=mk("input","");i.type="number";i.min=0;i.inputMode="numeric";i.className="gol";i.setAttribute("aria-label",`Goluri ${q.n}`);return i});
+d.append(...f,mk("button","Salvează",()=>{if(f.some(i=>i.value===""||i.value<0))return;m.g=f.map(i=>Math.floor(+i.value));m.id=rec(a.n,b.n,m.g);league()}))}
+box.append(d)}}
+$("lstart").onclick=()=>{const nm=$("lnames").value.split("\n").map(v=>v.trim()).filter(Boolean),n=nm.length,all=pool();
+const stop=t=>{Q=null;league();$("lg").textContent=t};
+if(n<3||n>8)return stop("Scrie între 3 și 8 nume, câte unul pe rând.");
+if(all.length<n)return stop("Prea puține echipe. Alege altă secțiune sau lărgește filtrul de stele.");
+const mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+let o=mix(all);if(C.ech==="da"){const L=lvl(rnd(all));o.sort((x,y)=>Math.abs(lvl(x)-L)-Math.abs(lvl(y)-L))}
+const teams=mix(o.slice(0,n)),m=[];
+for(let l=0;l<+$("legs").value;l++)for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)m.push({p:l?[j,i]:[i,j],g:null});
+Q={p:nm.map((v,i)=>({n:v,t:teams[i],s:stars(teams[i])})),m};league()};
+league();
+let A=null;try{A=JSON.parse(localStorage.getItem("alltime"))}catch(e){}
+const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+function rec(a,b,g,w){const id=Date.now()+"-"+Math.random();A.push({id,a:a.trim(),b:b.trim(),g,w:g?(g[0]>g[1]?0:g[1]>g[0]?1:null):w});allTime();return id}
+function drop(id){A=A.filter(m=>m.id!==id);allTime()}
+function ranking(){const r={};for(const m of A){[m.a,m.b].forEach((n,x)=>{const t=r[n.toLowerCase()]||(r[n.toLowerCase()]={n,j:0,v:0,e:0,i:0,gm:0,gp:0,s:0,max:0});t.j++;
+if(m.g){t.gm+=m.g[x];t.gp+=m.g[1-x]}
+if(m.w===x){t.v++;t.max=Math.max(t.max,++t.s)}else{t.s=0;if(m.w===null)t.e++;else t.i++}})}
+return Object.values(r).sort((a,b)=>b.v-a.v||a.i-b.i||(b.gm-b.gp)-(a.gm-a.gp))}
+function allTime(){keep("alltime",A);const box=$("at");box.replaceChildren();const R=ranking();
+if(!R.length){box.append(mk("p","Încă nu aveți meciuri salvate."));return}
+const tb=mk("table",""),row=(c,tag)=>{const tr=mk("tr","");tr.append(...c.map(v=>mk(tag,v)));tb.append(tr)};
+row(["Jucător","M","V","E","Î","Gol","Serie"],"th");for(const t of R)row([t.n,t.j,t.v,t.e,t.i,`${t.gm}:${t.gp}`,t.max],"td");
+const w=mk("div","");w.className="wide";w.append(tb);box.append(w,mk("p","Serie = cele mai multe victorii la rând."))}
+if(!Array.isArray(A)){A=[];for(const m of H)m.id=rec(m.a,m.b,[m.g1,m.g2]);
+if(Q){for(const m of Q.m)if(m.g)m.id=rec(Q.p[m.p[0]].n,Q.p[m.p[1]].n,m.g);keep("campionat",Q);league()}keep("istoric",H)}
+allTime();
+function send(text){$("out").hidden=false;$("txt").value=text;
+const manual=()=>{$("msg").textContent="Ține apăsat pe text, copiază-l și lipește-l în grup.";$("txt").select()};
+const copy=()=>{try{navigator.clipboard.writeText(text).then(()=>{$("msg").textContent="Copiat! Lipește-l în grup."},manual)}catch(e){manual()}};
+if(navigator.share)navigator.share({text}).catch(e=>{if(e.name!=="AbortError")copy()});else copy()}
+const lines=(title,R,f)=>title+"\n"+R.map((t,i)=>`${i+1}. ${t.n}: ${f(t)}`).join("\n");
+$("ashare").onclick=()=>{if(A.length)send(lines("🏆 Clasament all-time",ranking(),t=>`${t.v}V ${t.e}E ${t.i}Î, goluri ${t.gm}:${t.gp}`))};
+$("lshare").onclick=()=>{if(Q)send(lines(`⚽ Campionat FC ${V}`,table(),t=>`${t.pt} pct, ${t.j} meciuri, goluri ${t.gm}:${t.gp} (${t.t})`))};
+let ask;$("awipe").onclick=()=>{if(ask){A=[];allTime()}ask=!ask;$("awipe").textContent=ask?"Sigur? Apasă din nou":"Resetează"};
+const view=id=>{for(const k of["intro","games","app"])$(k).hidden=k!==id;scrollTo(0,0)};
+$("enter").onclick=$("back").onclick=()=>view("games");
+$("g21").onclick=()=>version(21);$("g22").onclick=()=>version(22);$("g23").onclick=()=>version(23);$("g24").onclick=()=>version(24);$("g25").onclick=()=>version(25);$("g26").onclick=()=>version(26);$("g27").onclick=()=>version(27);
+const DM={"Premier League":"West Ham,Wolves,Burnley|Coventry,Hull,Ipswich",
+"Championship":"Coventry,Hull,Ipswich,Leicester,Oxford United,Sheffield Wednesday|Bolton,Burnley,Cardiff,Lincoln City,West Ham,Wolves",
+"League One":"Bolton,Cardiff,Exeter,Lincoln City,Northampton,Port Vale,Rotherham|Bromley,Cambridge United,Leicester,MK Dons,Notts County,Oxford United,Sheffield Wednesday",
+"League Two":"Barrow,Bromley,Cambridge United,Harrogate,MK Dons,Notts County|Exeter,Northampton,Port Vale,Rochdale,Rotherham,York City",
+"La Liga":"Girona,Mallorca,Real Oviedo|Deportivo La Coruña,Málaga,Racing Santander",
+"La Liga 2":"Cultural Leonesa,Deportivo La Coruña,Huesca,Málaga,Mirandés,Racing Santander,Zaragoza|Celta Fortuna,Eldense,Girona,Mallorca,Real Oviedo,Sabadell,Tenerife",
+"Serie A":"Cremonese,Pisa,Verona,Latium (Lazio)|Frosinone,Venezia,Brianza Calcio (Monza),Lazio",
+"Serie B":"Bari,Frosinone,Brianza Calcio (Monza),Pescara,Reggiana,Spezia,Venezia|Ascoli,Arezzo,Benevento,Cremonese,Pisa,Verona,Vicenza",
+"Bundesliga":"Heidenheim,St. Pauli,Wolfsburg|Elversberg,Paderborn,Schalke 04",
+"2. Bundesliga":"Fortuna Düsseldorf,Elversberg,Paderborn,Preußen Münster,Schalke 04|Heidenheim,Energie Cottbus,St. Pauli,Osnabrück,Wolfsburg",
+"3. Liga":"Schweinfurt,Energie Cottbus,Erzgebirge Aue,Ulm,1860 München,Osnabrück|Fortuna Düsseldorf,Fortuna Köln,Preußen Münster,Sonnenhof Großaspach,Meppen,Würzburger Kickers",
+"Ligue 1":"Metz,Nantes|Le Mans,Troyes","Ligue 2":"Amiens,Beauleroix FC,Le Mans,Bastia,Troyes|Boulogne,Dijon,Metz,Nantes,Sochaux",
+"Eredivisie":"Heracles,NAC Breda,Volendam|ADO Den Haag,Cambuur,Willem II","Liga Portugal":"AVS,Tondela|Académico de Viseu,Marítimo",
+"Belgia":"Dender|Beveren,Kortrijk,Lommel","Süper Lig":"Antalyaspor,Fatih Karagümrük,Kayserispor|Amedspor,Çorum,Erzurumspor",
+"Scoția":"Livingston|St Johnstone","Saudi Pro League":"Damac,Al Najma,Al Okhdood|Abha,Al Diriyah,Al Faisaly",
+"Austria":"Blau-Weiß Linz|Austria Lustenau","Elveția":"Winterthur|Vaduz","Danemarca":"Fredericia,Vejle|AC Horsens,Lyngby",
+"Suedia":"IFK Norrköping,Värnamo,Öster|Kalmar,Örgryte,Västerås","Norvegia":"Bryne,Haugesund,Strømsgodset|Aalesund,Lillestrøm,Start",
+"Polonia":"Termalica,Lechia Gdańsk,Zagłębie Lubin|Polonia Warszawa,Śląsk Wrocław,Wisła Kraków",
+"Liga României":"Hermannstadt,Metaloglobus,Unirea Slobozia|Corvinul Hunedoara,Sepsi OSK,Voluntari","Irlanda":"Cork City|Dundalk",
+"Argentina":"San Martín,Godoy Cruz|Gimnasia de Mendoza,Estudiantes RC","Australia":"Western United|",
+"China":"Changchun Yatai,Meizhou Hakka|Chongqing Tonglianglong,Liaoning Tieren","India":"Mohammedan,Hyderabad|SC Delhi,Diamond Harbour",
+"Coreea de Sud":"Daegu,Suwon FC|Bucheon,Incheon United","Restul lumii":"Universidad Católica|Ludogorets,Omonia"};
+const DF={"Women's Super League":"Leicester City|Birmingham,Charlton,Crystal Palace","Liga F":"Alhama,Levante|Alavés,Valencia",
+"Frauen-Bundesliga":"Carl Zeiss Jena,Rot-Weiss Essen|Mainz,Stuttgart","Arkema Première Ligue":"Saint-Étienne,Lens|Reims,Thonon Evian",
+"NWSL":"|Boston Legacy,Denver Summit","Restul lumii":"|AFC Richmond,Häcken,Brann,Breiðablik,Twente"};
+const MX="América,Atlas,Atlante,Atlético San Luis,Cruz Azul,Guadalajara,FC Juárez,León,Monterrey,Necaxa,Pachuca,Puebla,Querétaro,Santos Laguna,Tijuana,Toluca,Tigres UANL,Pumas UNAM".split(",");
+const N27="Argentina,Australia,Austria,Belgia,Brazilia,Croația,Cehia,Danemarca,Anglia,Finlanda,Franța,Germania,Ghana,Ungaria,Islanda,Indonezia,Italia,Mexic,Maroc,Olanda,Irlanda de Nord,Norvegia,Polonia,Portugalia,Qatar,România,Arabia Saudită,Scoția,Spania,Suedia,Elveția,Turcia,Ucraina,Statele Unite,Vietnam,Țara Galilor,Camerun,Chile,Columbia,RD Congo,Egipt,Grecia,India,Japonia,Coreea de Sud,Noua Zeelandă,Paraguay,Peru,Irlanda,Uruguay,Venezuela".split(",");
+const WN="Argentina:8,Brazilia:8,Canada:8,Danemarca:8,Anglia:10,Finlanda:6,Franța:9,Germania:9,Islanda:6,Mexic:7,Olanda:8,Norvegia:8,Polonia:6,Portugalia:7,Scoția:6,Spania:10,Suedia:9,Statele Unite:10".split(",").map(v=>v.split(":"));
+for(const[t,v]of WN){RF[t]=+v;est.add("f"+t)}
+delete Fm[ALL];Fm["Naționale"]=WN.map(v=>v[0]).filter(t=>t!=="Brazilia");Fm[ALL]=all(Fm);
+MENU.fete=[["General",[ALL,"Naționale"]],["Ligi feminine",Object.keys(W)]];
+const OLD={M,Fm,RM,RF,MENU};
+function build(src,keys,d,lv,def){const out={},r={...lv};for(const k of keys){const[x,y]=(d[k]||"|").split("|").map(v=>v?v.split(","):[]);
+for(const t of x)if(!(src[k]||[]).includes(t))console.error("LIPSA",k,t);
+const vals=(src[k]||[]).map(t=>lv[t]).sort((a,b)=>a-b),med=vals[vals.length>>1]||def;
+out[k]=(src[k]||[]).filter(t=>!x.includes(t)).concat(y);for(const t of y)r[t]=r[t]||med}return[out,r]}
+const[m27,rm27]=build(M,Object.keys(G["Ligi"]),DM,RM,5),[f27,rf27]=build(Fm,Object.keys(W),DF,RF,6);
+m27["Liga MX"]=MX;for(const t of MX)rm27[t]=rm27[t]||6;
+const EU27={
+"Champions League":"Arsenal,Aston Villa,Liverpool,Manchester City,Manchester United,Real Madrid,Barcelona,Atlético Madrid,Real Betis,Villarreal,Inter,Napoli,Roma,Como,Bayern München,Borussia Dortmund,RB Leipzig,Stuttgart,Paris Saint-Germain,Lens,Lille,PSV,Feyenoord,Porto,Sporting CP,Club Brugge,Galatasaray,Fenerbahçe,Slavia Praga,Bodø/Glimt,Viking,LASK,AEK Atena,Șahtior Donețk,Slovan Bratislava,Sabah",
+"Europa League":"Bournemouth,Crystal Palace,Sunderland,Milan,Juventus,Real Sociedad,Celta Vigo,Bayer Leverkusen,Hoffenheim,Lyon,Marseille,Rennes,Benfica,Torreense,AZ Alkmaar,NEC,Union Saint-Gilloise,Anderlecht,Beşiktaş,Celtic,Red Bull Salzburg,Sturm Graz,Sparta Praga,Viktoria Plzeň,Dinamo Zagreb,Olympiacos,OFI,Ferencváros,Jagiellonia,Lech Poznań,Lillestrøm,Celje,Omonia,Levski Sofia,Hapoel Beer-Sheva,Ararat-Armenia",
+"Conference League":"Brighton,Atalanta,Getafe,Freiburg,Monaco,Braga,Ajax,Twente,Gent,Sint-Truiden,Trabzonspor,Panathinaikos,AGF Aarhus,Copenhaga,Midtjylland,Nordsjælland,Brann,Lugano,Thun,Hearts,Mjällby,Hajduk Split,Steaua Roșie Belgrad,Universitatea Craiova,Pafos,Jablonec,Kairat Almaty,CSKA Sofia,KuPS,Borac,Riga,Egnatia,Kauno Žalgiris,Lincoln Red Imps,Inter Escaldes,Iberia Tbilisi"};
+const club27=new Set(Object.values(m27).flat());
+for(const k in EU27){const l=EU27[k].split(",").map(t=>AKA[t]||t);m27[k]=l.filter(t=>club27.has(t))}
+m27["Naționale"]=N27;for(const t of N27)rm27[t]=rm27[t]||5;m27[ALL]=all(m27);
+f27["Naționale"]=WN.map(v=>v[0]);f27[ALL]=all(f27);
+const NEW={M:m27,Fm:f27,RM:rm27,RF:rf27,MENU:{baieti:[["General",[ALL,"Naționale"]],["Competiții europene",Object.keys(EU27)],["Ligi",[...Object.keys(G["Ligi"]),"Liga MX"]]],fete:MENU.fete}};
+const D5={"Premier League":"Leeds,Burnley,Sunderland|Leicester,Ipswich,Southampton",
+"Championship":"Birmingham,Charlton,Wrexham,Ipswich,Leicester,Southampton|Burnley,Cardiff,Leeds,Luton,Plymouth,Sunderland",
+"League One":"Bradford,Cardiff,Doncaster,Luton,Plymouth,Port Vale,AFC Wimbledon|Birmingham,Bristol Rovers,Cambridge United,Charlton,Crawley,Shrewsbury,Wrexham",
+"League Two":"Barnet,Bristol Rovers,Cambridge United,Crawley,Oldham,Shrewsbury|AFC Wimbledon,Bradford,Carlisle,Doncaster,Morecambe,Port Vale",
+"La Liga":"Elche,Levante,Real Oviedo|Leganés,Las Palmas,Valladolid",
+"La Liga 2":"Andorra,Ceuta,Cultural Leonesa,Las Palmas,Leganés,Real Sociedad B,Valladolid|Cartagena,Elche,Eldense,Levante,Racing Ferrol,Real Oviedo,Tenerife",
+"Serie A":"Cremonese,Pisa,Sassuolo|Empoli,Brianza Calcio (Monza),Venezia",
+"Serie B":"Avellino,Empoli,Brianza Calcio (Monza),Padova,Pescara,Venezia,Virtus Entella|Brescia,Cittadella,Cosenza,Cremonese,Pisa,Salernitana,Sassuolo",
+"Bundesliga":"Hamburg,Köln|Bochum,Holstein Kiel",
+"2. Bundesliga":"Arminia Bielefeld,Bochum,Dynamo Dresden,Holstein Kiel|Hamburg,Köln,Jahn Regensburg,Ulm",
+"3. Liga":"Schweinfurt,Jahn Regensburg,MSV Duisburg,Ulm,Hoffenheim II,Havelse|Arminia Bielefeld,Dynamo Dresden,Hannover II,Sandhausen,Borussia Dortmund II,Unterhaching",
+"Ligue 1":"Lorient,Metz,Paris FC|Montpellier,Reims,Saint-Étienne",
+"Ligue 2":"Saint-Étienne,Beauleroix FC,Le Mans,Montpellier,Nancy,Reims|Ajaccio,Caen,Lorient,Martigues,Metz,Paris FC",
+"Eredivisie":"Excelsior,Telstar,Volendam|Almere City,RKC Waalwijk,Willem II",
+"Liga Portugal":"Alverca,Tondela|Boavista,Farense",
+"Belgia":"La Louvière,Zulte Waregem|Beerschot,Kortrijk",
+"Süper Lig":"Fatih Karagümrük,Gençlerbirliği,Kocaelispor|Adana Demirspor,Bodrum,Hatayspor,Sivasspor",
+"Scoția":"Falkirk,Livingston|Ross County,St Johnstone",
+"Saudi Pro League":"Al Hazem,Al Najma,Neom|Al Orobah,Al Raed,Al Wehda",
+"MLS":"San Diego|","Austria":"Ried|Austria Klagenfurt","Elveția":"Thun|Yverdon",
+"Danemarca":"Fredericia,OB Odense|AaB,Lyngby","Suedia":"Degerfors,Öster|Kalmar,Västerås",
+"Norvegia":"Bryne,Vålerenga|Lillestrøm,Odd",
+"Polonia":"Arka Gdynia,Termalica,Wisła Płock|Puszcza Niepołomice,Stal Mielec,Śląsk Wrocław",
+"Liga României":"Argeș,Csikszereda,Metaloglobus|Gloria Buzău,Poli Iași,Sepsi OSK",
+"Irlanda":"Cork City|Dundalk","Argentina":"Aldosivi,San Martín|",
+"China":"Dalian Yingbo,Yunnan Yukun|Cangzhou Mighty Lions,Nantong Zhiyun",
+"India":"United Tigers|","Coreea de Sud":"Anyang|Incheon United"};
+const F5={"Women's Super League":"London City Lionesses|Crystal Palace","Liga F":"Alhama,DUX Logroño|Real Betis,Valencia",
+"Frauen-Bundesliga":"Nürnberg,Hamburg,Union Berlin|Turbine Potsdam","Arkema Première Ligue":"Marseille,Lens|Reims,Guingamp"};
+const EU25={
+"Champions League":"Real Madrid,Manchester City,Bayern München,Paris Saint-Germain,Liverpool,Inter,Borussia Dortmund,RB Leipzig,Barcelona,Bayer Leverkusen,Atlético Madrid,Atalanta,Juventus,Benfica,Arsenal,Club Brugge,Șahtior Donețk,Milan,Feyenoord,Sporting CP,PSV,Dinamo Zagreb,Red Bull Salzburg,Lille,Steaua Roșie Belgrad,Young Boys,Celtic,Slovan Bratislava,Monaco,Sparta Praga,Aston Villa,Bologna,Girona,Stuttgart,Sturm Graz,Brest",
+"Europa League":"Roma,Manchester United,Porto,Ajax,Rangers,Eintracht Frankfurt,Lazio,Tottenham,Slavia Praga,Real Sociedad,AZ Alkmaar,Braga,Olympiacos,Lyon,PAOK,Fenerbahçe,Maccabi Tel Aviv,Ferencváros,Qarabağ,Galatasaray,Viktoria Plzeň,Bodø/Glimt,Union Saint-Gilloise,Dinamo Kiev,Ludogorets,Midtjylland,Malmö,Athletic Club,Hoffenheim,Nice,Anderlecht,Twente,Beşiktaş,FCSB,RFS,Elfsborg",
+"Conference League":"Chelsea,Fiorentina,Real Betis,Heidenheim,Gent,Copenhaga,LASK,Legia Varșovia,Molde,APOEL,Hearts,Djurgården,Vitória Guimarães,Rapid Viena,Cercle Brugge,Panathinaikos,St. Gallen,Lugano,Shamrock Rovers,Olimpija Ljubljana,Jagiellonia,Omonia,Petrocub,Mladá Boleslav,Astana,HJK Helsinki,Noah,Celje,The New Saints,Larne,Dinamo Minsk,Borac,TSC,Víkingur,Başakşehir,Pafos"};
+const N25="Anglia,Argentina,Belgia,Croația,Cehia,Danemarca,Finlanda,Franța,Germania,Ghana,Ungaria,Islanda,Irlanda,Italia,Mexic,Maroc,Olanda,Noua Zeelandă,Irlanda de Nord,Norvegia,Polonia,Portugalia,Qatar,România,Scoția,Spania,Suedia,Ucraina,Statele Unite,Țara Galilor".split(",");
+const NF25="Anglia,Argentina,Canada,Finlanda,Franța,Germania,Islanda,Mexic,Olanda,Norvegia,Portugalia,Scoția,Spania,Suedia,Statele Unite".split(",");
+const[m25,rm25]=build(M,Object.keys(G["Ligi"]),D5,RM,5),[f25,rf25]=build(Fm,Object.keys(W),F5,RF,6);
+const club25=new Set(Object.values(m25).flat());
+for(const k in EU25)m25[k]=EU25[k].split(",").map(t=>AKA[t]||t).filter(t=>club25.has(t));
+m25["Naționale"]=N25;for(const t of N25)rm25[t]=rm25[t]||5;m25[ALL]=all(m25);
+f25["Naționale"]=NF25;for(const t of NF25)rf25[t]=rf25[t]||6;f25[ALL]=all(f25);
+const FC25={M:m25,Fm:f25,RM:rm25,RF:rf25,MENU:{baieti:[["General",[ALL,"Naționale"]],["Competiții europene",Object.keys(EU25)],["Ligi",Object.keys(G["Ligi"])]],fete:MENU.fete}};
+const R27={"10":"Bayern München,Barcelona,Paris Saint-Germain,Real Madrid,Liverpool,Manchester City,Arsenal,Lombardia FC (Inter),Borussia Dortmund,Manchester United,Roma,Atlético Madrid,Bayer Leverkusen,Chelsea,Galatasaray,Newcastle,Napoli,Tottenham","9":"Benfica,Athletic Club,Brentford,Como,Fenerbahçe,Milano FC (Milan),Nottingham Forest,Deportivo La Coruña,Real Betis,Villarreal,Al Nassr,Aston Villa,Bergamo Calcio (Atalanta),Bournemouth,Celta Vigo,Crystal Palace,Porto,Juventus,Mainz,PSV,Real Sociedad,Sporting CP,Rennes,Stuttgart,Al Hilal,Brighton,Everton,Lille,Leeds,RB Leipzig,Espanyol,Rayo Vallecano,Freiburg,Lazio,Sunderland,Hoffenheim,Trabzonspor,West Ham","8":"Monaco,Ajax,Al Ahli,Beşiktaş,Bologna,Osasuna,Alavés,Eintracht Frankfurt,Augsburg,Feyenoord,Fulham,Lyon,Paris FC,Lens,River Plate,Torino,Burnley,Chicago Fire,Getafe,Marseille,Braga,Sevilla,Valencia,Werder Bremen,Al Qadsiah,Mönchengladbach,Celtic,Inter Miami,Lech Poznań,Palermo,Sassuolo,Schalke 04,Southampton,Brest,Wolves,Fiorentina,AZ Alkmaar,Belgrano,Boca Juniors,Cagliari,Coventry,Estudiantes,Girona,Genk,LAFC,Nice,Mallorca,Strasbourg,Almería,Vélez Sarsfield,Vancouver Whitecaps","7":"Köln,Al Ittihad,Angers,Young Boys,Başakşehir,Charlotte,Club Brugge,Cremonese,Elche,Copenhaga,Lorient,Frosinone,Genoa,Hull,Independiente,Ipswich,Levante,Málaga,Middlesbrough,Modena,New England,Norwich,Orlando City,Parma,Philadelphia Union,Portland Timbers,Real Oviedo,Red Bull Salzburg,Anderlecht,Racing Club,Racing Santander,NEC,New York City,Rosario Central,Las Palmas,Union Berlin,Çorum,Heidenheim,Auxerre,Saint-Étienne,Bristol City,Leganés,Derby,Lugano,Midtjylland,Bodø/Glimt,Górnik Zabrze,Le Havre,Verona,Houston Dynamo,Independiente Rivadavia,LASK,Rangers,Elversberg,Sampdoria,Sheffield United,Seattle Sounders,Toronto,Toulouse,Venezia,West Brom,Wrexham,Kaiserslautern,Brianza Calcio (Monza),AGF Aarhus,Al Shabab,Birmingham,Castellón,Al Diriyah,Dallas,Famalicão,Metz,Nantes,St. Gallen,St. Pauli,Gimnasia,Hannover 96,Huracán,Leicester,Millwall,Nashville,Pisa,Preston,Randers,Rosenborg,Beveren,San Lorenzo,Sint-Truiden,Standard Liège,Stoke,Swansea,Ulsan,Universitatea Craiova,Bochum,Wolfsburg,Viking,Watford,Widzew Łódź,Nürnberg,Albacete,Argentinos Juniors,Arminia Bielefeld,Arouca,Austin,Barracas Central,Burgos,Sabadell,Casa Pia,Charlton,Columbus Crew,D.C. United,Troyes,Estoril,Nordsjælland,Utrecht,Gil Vicente,Hamburg,Hammarby,Hertha Berlin,Kasımpaşa,Konyaspor,Lanús,Minnesota United,Neom,Platense,Portsmouth,QPR,Sporting Gijón,Union Saint-Gilloise,Valladolid,Raków,Real Salt Lake,Paderborn,Eibar,San Jose,Samsunspor,Santa Clara,Sarmiento,Reims,Talleres,Osnabrück,Vitória Guimarães","4":"Nancy,Adelaide United,Al Riyadh,Alemannia Aachen,Auckland FC,Banfield,Bristol Rovers,Carrarese,Clermont,Corvinul Hunedoara,Dalian Yingbo,Alverca,Andorra,Thun,Vaduz,Voluntari,Zürich,Sochaux,Halmstad,Lausanne,Pohang Steelers,Port Vale,Preußen Münster,Real Sociedad B,Rotherham,Oțelul,Waldhof Mannheim,Sandefjord,Shamrock Rovers,Telstar,Boulogne,WSG Tirol,Western Sydney,Wigan,Zhejiang,Örgryte,Śląsk Wrocław,Austria Lustenau,Barnet,Bohemians,Burton,Cercle Brugge,Cheltenham,Crewe,Dijon,Doncaster,Exeter,Ingolstadt,Falkirk,HamKam,Start,Jahn Regensburg,KFUM Oslo,Kilmarnock,Laval,Mansfield,Newcastle Jets,Northampton,Altach,Sonnenhof Großaspach,St Mirren,SønderjyskE,Tromsø,Viktoria Köln,Västerås,Brisbane Roar,Chesterfield,Dundee,Petrolul,Fleetwood,Fortuna Köln,Gillingham,Grimsby,Gwangju,Liaoning Tieren,Macarthur,Melbourne City,Perth Glory,Verl,Ried,Shelbourne,St Johnstone,St Patrick's,Swindon,Havelse,Tranmere,Walsall,York City,Accrington,Colchester,Crawley,Derry City,Eyüpspor,Csikszereda,Kalmar,Melbourne Victory,Oldham,Sydney FC,Stuttgart II,Waterford,Würzburger Kickers","3":"Chongqing Tonglianglong,Newport County,Meppen,Sepsi OSK,Hoffenheim II,Wellington Phoenix,Central Coast Mariners,Rochdale,Shrewsbury,Galway United,Qingdao Hainiu,Drogheda,Dundalk,Sligo Rovers"},W27={"10":"Manchester City,Arsenal,Barcelona,OL Lyonnes,Chelsea,Bayern München,Kansas City Current,London City Lionesses,Manchester United,Paris Saint-Germain,Real Madrid","9":"Atlético Madrid,Gotham FC,Orlando Pride,Washington Spirit,Paris FC,Wolfsburg","8":"Brighton,Portland Thorns,San Diego Wave,Tottenham,Utah Royals,Angel City,Aston Villa,Bay FC,Boston Legacy,Denver Summit,Fleury,Liverpool,Real Sociedad,Seattle Reign,North Carolina Courage,Deportivo La Coruña,Racing Louisville,Marseille,Houston Dash,Strasbourg,Athletic Club","7":"Levante Badalona,Birmingham,Tenerife,Crystal Palace,Madrid CFF,Sevilla,Chicago Stars,Granada,Eibar,Nantes,Montpellier","6":"Charlton,Espanyol,Le Havre,DUX Logroño,Valencia,Alavés,Lens"};
+const map=o=>{const r={};for(const v in o)for(const t of o[v].split(","))r[t]=+v;return r};
+const rm=map(R27),rw=map(W27),e27=new Set();
+const noData=new Set([...MX,...m27["India"],...m27["Naționale"],...m27["Restul lumii"],..."Udinese,Vicenza,Grasshopper,Arka Gdynia,Polonia Warszawa,Bromley,Cambridge United,MK Dons,Notts County,Al Khaleej,Newell's".split(",")]);
+for(const t of m27[ALL]){if(rm[t])rm27[t]=rm[t];else if(noData.has(t))e27.add("m"+t);else rm27[t]=6}
+for(const t of f27[ALL]){if(rw[t]&&!f27["Naționale"].includes(t))rf27[t]=rw[t];else e27.add("f"+t)}
+const D4={"Premier League":"Leicester,Ipswich,Southampton|Burnley,Luton,Sheffield United",
+"Championship":"Derby,Oxford United,Portsmouth,Sheffield United,Burnley,Luton|Birmingham,Huddersfield,Ipswich,Leicester,Rotherham,Southampton",
+"League One":"Huddersfield,Mansfield,Rotherham,Stockport,Birmingham,Crawley,Wrexham|Carlisle,Cheltenham,Derby,Fleetwood,Oxford United,Port Vale,Portsmouth",
+"League Two":"Bromley,Cheltenham,Chesterfield,Fleetwood,Carlisle,Port Vale|Crawley,Forest Green,Mansfield,Stockport,Sutton United,Wrexham",
+"La Liga":"Espanyol,Leganés,Valladolid|Cádiz,Granada,Almería",
+"La Liga 2":"Almería,Cádiz,Castellón,Córdoba,Deportivo La Coruña,Granada,Málaga|Alcorcón,Leganés,Andorra,Valladolid,Espanyol,Amorebieta,Villarreal B",
+"Serie A":"Como,Parma,Venezia,Lombardia FC (Inter),Milano FC (Milan)|Frosinone,Salernitana,Sassuolo,Inter,Milan",
+"Serie B":"Carrarese,Cesena,Frosinone,Juve Stabia,Mantova,Salernitana,Sassuolo|Ascoli,Como,Feralpisalò,Lecco,Parma,Ternana,Venezia",
+"Bundesliga":"St. Pauli,Holstein Kiel|Darmstadt,Köln",
+"2. Bundesliga":"Darmstadt,Preußen Münster,Köln,Jahn Regensburg,Ulm|Hansa Rostock,St. Pauli,Holstein Kiel,Osnabrück,Wehen Wiesbaden",
+"3. Liga":"Alemannia Aachen,Energie Cottbus,Hansa Rostock,Stuttgart II,Osnabrück,Wehen Wiesbaden,Hannover II|Hallescher FC,Jahn Regensburg,MSV Duisburg,Preußen Münster,Freiburg II,Ulm,VfB Lübeck",
+"Ligue 1":"Angers,Auxerre,Saint-Étienne|Clermont,Lorient,Metz",
+"Ligue 2":"Clermont,Red Star FC,Martigues,Lorient,Metz|Auxerre,Angers,Saint-Étienne,Bordeaux,Quevilly Rouen,Concarneau,Valenciennes",
+"Eredivisie":"Groningen,NAC Breda,Willem II|Excelsior,Volendam,Vitesse",
+"Liga Portugal":"AVS,Nacional,Santa Clara|Vizela,Chaves,Portimonense","Belgia":"Dender,Beerschot|Eupen,RWD Molenbeek",
+"Süper Lig":"Eyüpspor,Göztepe,Bodrum|Istanbulspor,Fatih Karagümrük,Ankaragücü,Pendikspor","Scoția":"Dundee United|Livingston",
+"Saudi Pro League":"Al Kholood,Al Qadsiah,Al Orobah|Abha,Al Hazem,Al Tai","Austria":"Grazer AK|Austria Lustenau","Elveția":"Sion|Stade Lausanne",
+"Danemarca":"SønderjyskE,AaB|Hvidovre,OB Odense","Suedia":"GAIS,Västerås|Degerfors,Varbergs","Norvegia":"Fredrikstad,KFUM Oslo,Kristiansund|Aalesund,Stabæk,Vålerenga",
+"Polonia":"GKS Katowice,Lechia Gdańsk,Motor Lublin|ŁKS Łódź,Ruch Chorzów,Warta Poznań","Liga României":"Unirea Slobozia,Gloria Buzău|Voluntari,FCU 1948 Craiova",
+"Irlanda":"Waterford,Galway United|Cork City,UCD","Argentina":"Deportivo Riestra,Independiente Rivadavia|Arsenal de Sarandí,Colón",
+"Australia":"Auckland FC|","China":"Qingdao West Coast,Shenzhen Peng City|Dalian Pro,Shenzhen FC","India":"Mohammedan|","Coreea de Sud":"Gimcheon Sangmu|Suwon Samsung",
+"Restul lumii":"Atlético Nacional,Bahia,Buriram United,Olympiacos,Qarabağ,Universidad Católica|"};
+const F4={"Women's Super League":"Crystal Palace|Bristol City","Liga F":"Deportivo La Coruña,Espanyol,Levante Badalona|Levante Las Planas,Sporting Huelva,Villarreal",
+"Frauen-Bundesliga":"Carl Zeiss Jena,Turbine Potsdam|Nürnberg,MSV Duisburg","Arkema Première Ligue":"Nantes,Strasbourg|Bordeaux,Lille",
+"NWSL":"Bay FC,Utah Royals,Chicago Stars,Seattle Reign|Chicago Red Stars,OL Reign","Restul lumii":"Roma|"};
+const EU24={"Champions League":"Bayern München,Copenhaga,Galatasaray,Manchester United,Arsenal,PSV,Lens,Sevilla,Real Madrid,Braga,Napoli,Union Berlin,Real Sociedad,Benfica,Inter,Red Bull Salzburg,Atlético Madrid,Feyenoord,Latium (Lazio),Celtic,Paris Saint-Germain,Borussia Dortmund,Milan,Newcastle,Manchester City,RB Leipzig,Young Boys,Barcelona,Porto,Șahtior Donețk,Antwerp",
+"Europa League":"West Ham,Freiburg,Brighton,Marseille,Ajax,AEK Atena,Rangers,Real Betis,Sparta Praga,Bergamo Calcio (Atalanta),Sporting CP,Sturm Graz,Raków,Liverpool,LASK,Toulouse,Union Saint-Gilloise,Villarreal,Rennes,Panathinaikos,Roma,Slavia Praga,Servette,Bayer Leverkusen,Molde,Häcken",
+"Conference League":"Lille,Gent,Dinamo Zagreb,Viktoria Plzeň,Club Brugge,Bodø/Glimt,Beşiktaş,Lugano,Aston Villa,AZ Alkmaar,Legia Varșovia,Ferencváros,Fiorentina,Genk,Eintracht Frankfurt,PAOK,HJK Helsinki,Aberdeen,Fenerbahçe,Nordsjælland"};
+const[m24,rm24]=build(m25,Object.keys(G["Ligi"]),D4,rm25,5),[f24,rf24]=build(f25,Object.keys(W),F4,rf25,6);
+const club24=new Set(Object.values(m24).flat());
+for(const k in EU24)m24[k]=EU24[k].split(",").filter(t=>club24.has(t));
+m24["Naționale"]=N25;for(const t of N25)rm24[t]=rm24[t]||5;m24[ALL]=all(m24);
+f24["Naționale"]=NF25.filter(t=>t!=="Finlanda").concat("Belgia");for(const t of f24["Naționale"])rf24[t]=rf24[t]||6;f24[ALL]=all(f24);
+const FC24={M:m24,Fm:f24,RM:rm24,RF:rf24,MENU:FC25.MENU};
+const D3={"Premier League":"Burnley,Luton,Sheffield United|Leeds,Leicester,Southampton",
+"Championship":"Ipswich,Leeds,Leicester,Plymouth,Sheffield Wednesday,Southampton|Blackpool,Burnley,Luton,Reading,Sheffield United,Wigan",
+"League One":"Blackpool,Carlisle,Leyton Orient,Northampton,Reading,Stevenage,Wigan|Accrington,Forest Green,Ipswich,MK Dons,Morecambe,Plymouth,Sheffield Wednesday",
+"League Two":"Accrington,Forest Green,MK Dons,Morecambe,Notts County,Wrexham|Carlisle,Hartlepool,Leyton Orient,Northampton,Rochdale,Stevenage",
+"La Liga":"Alavés,Granada,Las Palmas|Elche,Espanyol,Valladolid",
+"La Liga 2":"Alcorcón,Eldense,Elche,Valladolid,Racing Ferrol,Espanyol,Amorebieta|Alavés,Granada,Ibiza,Las Palmas,Lugo,Málaga,Ponferradina",
+"Serie A":"Cagliari,Frosinone,Genoa|Cremonese,Sampdoria,Spezia",
+"Serie B":"Catanzaro,Cremonese,Feralpisalò,Lecco,Reggiana,Sampdoria,Spezia|Benevento,Cagliari,Frosinone,Genoa,Perugia,Reggina,SPAL",
+"Bundesliga":"Darmstadt,Heidenheim|Hertha Berlin,Schalke 04",
+"2. Bundesliga":"Schalke 04,Hertha Berlin,Elversberg,Osnabrück,Wehen Wiesbaden|Heidenheim,Arminia Bielefeld,Darmstadt,Jahn Regensburg,Sandhausen",
+"3. Liga":"Arminia Bielefeld,Jahn Regensburg,Preußen Münster,Ulm,Sandhausen,Unterhaching,VfB Lübeck|FSV Zwickau,SpVgg Bayreuth,Elversberg,Meppen,VfB Oldenburg,Osnabrück,Wehen Wiesbaden",
+"Ligue 1":"Metz,Le Havre|Ajaccio,Angers,Auxerre,Troyes","Ligue 2":"Ajaccio,Auxerre,Angers,Troyes,Concarneau,Dunkerque|Chamois Niortais,Dijon,Metz,Sochaux,Le Havre,Nîmes",
+"Eredivisie":"Almere City,Heracles,PEC Zwolle|Emmen,Groningen,Cambuur","Liga Portugal":"Estrela Amadora,Farense,Moreirense|Marítimo,Paços de Ferreira,Santa Clara",
+"Belgia":"RWD Molenbeek|Oostende,Seraing,Zulte Waregem","Süper Lig":"Rizespor,Pendikspor,Samsunspor|Giresunspor,Ümraniyespor","Scoția":"Dundee|Dundee United",
+"Saudi Pro League":"Al Ahli,Al Hazem,Al Okhdood,Al Riyadh|Al Adalah,Al Batin","MLS":"St. Louis City|","Austria":"Blau-Weiß Linz|Ried",
+"Elveția":"Lausanne,Stade Lausanne,Yverdon|Sion","Danemarca":"Hvidovre,Vejle|AC Horsens,AaB","Suedia":"Brommapojkarna,Halmstad|GIF Sundsvall,Helsingborg",
+"Norvegia":"Brann,Stabæk|Jerv,Kristiansund","Polonia":"ŁKS Łódź,Puszcza Niepołomice,Ruch Chorzów|Lechia Gdańsk,Miedź Legnica,Wisła Płock",
+"Liga României":"Dinamo București,Oțelul,Poli Iași|Argeș,Chindia Târgoviște,CS Mioveni","Irlanda":"Cork City|Finn Harps",
+"Argentina":"Belgrano,Instituto|Aldosivi,Patronato","China":"Nantong Zhiyun,Qingdao Hainiu|Guangzhou FC,Guangzhou City,Hebei,Wuhan Zall",
+"India":"Punjab|","Coreea de Sud":"Daejeon Hana Citizen,Gwangju|Gimcheon Sangmu,Seongnam",
+"Restul lumii":"|AFC Richmond,Atlético Nacional,Kaizer Chiefs,Mamelodi Sundowns,Orlando Pirates,Wrexham"};
+const F3={"Women's Super League":"Bristol City|Reading","Frauen-Bundesliga":"Nürnberg,RB Leipzig|Meppen,Turbine Potsdam","Arkema Première Ligue":"Lille,Saint-Étienne|Rodez,Soyaux"};
+const SA="Alianza Lima,Always Ready,Caracas,Cerro Porteño,Colo-Colo,Emelec,Deportivo Táchira,Deportes Tolima,Deportivo Cali,Independiente Petrolero,Independiente del Valle,Libertad,Nacional Montevideo,Olimpia,Peñarol,Sporting Cristal,The Strongest,Universidad Católica (Ecuador),América Mineiro,Atlético Mineiro,Athletico Paranaense,Corinthians,Flamengo,Fortaleza,Palmeiras,RB Bragantino,9 de Octubre,América de Cali,Ayacucho,Barcelona SC,Cerro Largo,Cienciano,Club Nacional,Delfín,Deportivo La Guaira,Estudiantes de Mérida,Everton de Viña,General Caballero,Guabirá,Guaireña,Hermanos Colmenárez,Independiente Medellín,Junior,La Equidad,LDU Quito,Liverpool Montevideo,Metropolitanos,Mushuc Runa,Ñublense,Oriente Petrolero,River Plate (Uruguay),Royal Pari,Sol de América,Sport Boys,Universidad Católica (Chile),Unión Española,Unión La Calera,Montevideo Wanderers,Wilstermann,Atlético Goianiense,Ceará,Cuiabá,Fluminense,Internacional,Santos,São Paulo".split(",");
+const EU23={"Champions League":"Ajax,Napoli,Liverpool,Rangers,Porto,Club Brugge,Bayer Leverkusen,Atlético Madrid,Bayern München,Inter,Barcelona,Viktoria Plzeň,Tottenham,Eintracht Frankfurt,Sporting CP,Marseille,Chelsea,Milan,Red Bull Salzburg,Dinamo Zagreb,Real Madrid,RB Leipzig,Șahtior Donețk,Celtic,Manchester City,Borussia Dortmund,Sevilla,Copenhaga,Paris Saint-Germain,Benfica,Juventus",
+"Europa League":"Arsenal,PSV,Bodø/Glimt,Zürich,Fenerbahçe,Rennes,Dinamo Kiev,Roma,Real Betis,HJK Helsinki,Union Berlin,Union Saint-Gilloise,Braga,Malmö,Real Sociedad,Manchester United,Feyenoord,Midtjylland,Latium (Lazio),Sturm Graz,Freiburg,Nantes,Ferencváros,Monaco,Trabzonspor",
+"Conference League":"West Ham,FCSB,Anderlecht,Silkeborg,Villarreal,Lech Poznań,Austria Viena,Nice,Köln,AZ Alkmaar,Djurgården,Gent,Molde,Shamrock Rovers,Sivasspor,CFR Cluj,Slavia Praga,Başakşehir,Fiorentina,Hearts,Basel"};
+const W3=Object.keys(W).filter(k=>k!=="Liga F"&&k!=="Restul lumii");
+const[m23,rm23]=build(m24,Object.keys(G["Ligi"]),D3,rm24,5),[f23,rf23]=build(f24,W3,F3,rf24,6);
+f23["Restul lumii"]=["Juventus","Real Madrid"];for(const t of f23["Restul lumii"])rf23[t]=rf23[t]||8;
+m23["America de Sud"]=SA;for(const t of SA)rm23[t]=rm23[t]||6;
+const club23=new Set(Object.values(m23).flat());
+for(const k in EU23)m23[k]=EU23[k].split(",").filter(t=>club23.has(t));
+const N23=[...N25,"Austria","Australia","Brazilia","Canada","China"].filter((t,i,a)=>a.indexOf(t)===i);
+m23["Naționale"]=N23;for(const t of N23)rm23[t]=rm23[t]||6;m23[ALL]=all(m23);
+f23["Naționale"]=[...f24["Naționale"],"Brazilia","China"];for(const t of f23["Naționale"])rf23[t]=rf23[t]||6;f23[ALL]=all(f23);
+const FC23={M:m23,Fm:f23,RM:rm23,RF:rf23,MENU:{baieti:[["General",[ALL,"Naționale"]],["Competiții europene",Object.keys(EU23)],["Ligi",[...Object.keys(G["Ligi"]),"America de Sud"]]],fete:[["General",[ALL,"Naționale"]],["Ligi feminine",[...W3,"Restul lumii"]]]}};
+const D2={"Premier League":"Bournemouth,Fulham,Nottingham Forest|Burnley,Norwich,Watford",
+"Championship":"Burnley,Norwich,Rotherham,Sunderland,Watford,Wigan|Barnsley,Bournemouth,Derby,Fulham,Nottingham Forest,Peterborough",
+"League One":"Barnsley,Bristol Rovers,Derby,Exeter,Forest Green,Peterborough,Port Vale|AFC Wimbledon,Crewe,Doncaster,Gillingham,Rotherham,Sunderland,Wigan",
+"League Two":"Crewe,Doncaster,Gillingham,Grimsby,Stockport,AFC Wimbledon|Bristol Rovers,Exeter,Forest Green,Oldham,Port Vale,Scunthorpe",
+"La Liga":"Almería,Girona,Valladolid|Alavés,Granada,Levante",
+"La Liga 2":"Albacete,Andorra,Alavés,Granada,Levante,Racing Santander,Villarreal B|Alcorcón,Almería,Amorebieta,Fuenlabrada,Girona,Real Sociedad B,Valladolid",
+"Serie A":"Cremonese,Lecce,Brianza Calcio (Monza)|Cagliari,Genoa,Venezia","Bundesliga":"Schalke 04,Werder Bremen|Arminia Bielefeld,Greuther Fürth",
+"2. Bundesliga":"Kaiserslautern,Magdeburg,Arminia Bielefeld,Eintracht Braunschweig,Greuther Fürth|Dynamo Dresden,Erzgebirge Aue,Ingolstadt,Schalke 04,Werder Bremen",
+"3. Liga":"Dynamo Dresden,Erzgebirge Aue,Ingolstadt,Rot-Weiss Essen,SpVgg Bayreuth,Elversberg,VfB Oldenburg|Kaiserslautern,Magdeburg,Eintracht Braunschweig,Havelse,Türkgücü München,Viktoria Berlin,Würzburger Kickers",
+"Ligue 1":"Ajaccio,Auxerre,Toulouse|Bordeaux,Metz,Saint-Étienne","Ligue 2":"Annecy,Saint-Étienne,Metz,Bordeaux,Laval|Ajaccio,Auxerre,Nancy,Toulouse,Dunkerque",
+"Eredivisie":"Excelsior,Emmen,Volendam|Heracles,PEC Zwolle,Willem II","Liga Portugal":"Casa Pia,Chaves,Rio Ave|Belenenses SAD,Moreirense,Tondela",
+"Belgia":"Westerlo|Beerschot","Süper Lig":"Ankaragücü,Istanbulspor,Ümraniyespor|Altay,Göztepe,Rizespor,Yeni Malatyaspor","Scoția":"Kilmarnock|Dundee",
+"Saudi Pro League":"Al Adalah,Al Khaleej,Al Wehda|Al Ahli,Al Faisaly,Al Hazem","MLS":"Charlotte|","Austria":"Austria Lustenau|Admira Wacker",
+"Elveția":"Winterthur|Lausanne","Danemarca":"AC Horsens,Lyngby|SønderjyskE,Vejle","Suedia":"GIF Sundsvall,Helsingborg,Värnamo|Halmstad,Örebro,Östersund",
+"Norvegia":"Aalesund,HamKam,Jerv|Brann,Mjøndalen,Stabæk","Polonia":"Korona Kielce,Miedź Legnica,Widzew Łódź|Termalica,Górnik Łęczna,Wisła Kraków",
+"Liga României":"Hermannstadt,Petrolul,U Cluj,Farul|Academica Clinceni,Dinamo București,Gaz Metan Mediaș,Viitorul Constanța","Irlanda":"Shelbourne,UCD|Longford,Waterford",
+"Argentina":"Barracas Central,Tigre|","China":"Chengdu Rongcheng,Meizhou Hakka,Wuhan Three Towns,Zhejiang|Chongqing Lifan,Qingdao Huanghai","Coreea de Sud":"Gimcheon Sangmu|Gwangju",
+"Restul lumii":"AFC Richmond,Atlético Nacional,Mamelodi Sundowns|Monza,Benevento,Crotone,ȚSKA Moscova,Lecce,Lokomotiv Moscova,Olympiacos,Parma,Spartak Moscova"};
+const K22=Object.keys(G["Ligi"]).filter(k=>k!=="Serie B");
+const[m22,rm22]=build(m23,K22,D2,rm23,5);
+m22["Liga MX"]=MX.filter(t=>t!=="Atlante").concat("Mazatlán");
+m22["J1 League"]="Avispa Fukuoka,Cerezo Osaka,Consadole Sapporo,FC Tokyo,Gamba Osaka,Kashima Antlers,Kashiwa Reysol,Kawasaki Frontale,Nagoya Grampus,Oita Trinita,Sagan Tosu,Sanfrecce Hiroshima,Shimizu S-Pulse,Shonan Bellmare,Tokushima Vortis,Urawa Red Diamonds,Vegalta Sendai,Vissel Kobe,Yokohama FC,Yokohama F. Marinos".split(",");
+m22["Brazilia"]="Athletico Paranaense,Atlético Mineiro,Atlético Goianiense,Bahia,Ceará,Chapecoense,Cuiabá,Fluminense,Fortaleza,Grêmio,Internacional,Juventude,Santos".split(",");
+m22["America de Sud"]=[...new Set("Always Ready,América de Cali,Argentinos Juniors,Atlético Nacional,Barcelona SC,Boca Juniors,Cerro Porteño,Defensa y Justicia,Deportivo La Guaira,Deportivo Táchira,Independiente del Valle,Junior,LDU Quito,Nacional Montevideo,Olimpia,Racing Club,Rentistas,River Plate,Santa Fe,Sporting Cristal,The Strongest,Universidad Católica (Ecuador),Unión La Calera,Universitario,Vélez Sarsfield,Atlético Mineiro,Flamengo,Fluminense,Internacional,Palmeiras,Santos,São Paulo,12 de Octubre,Antofagasta,Aragua,Arsenal de Sarandí,Atlético Palmaflor,Aucas,Carlos Mannucci,Cerro Largo,Club Nacional,Cobresal,Emelec,Deportes Tolima,Deportivo Cali,Deportivo Pasto,Melgar,Fénix,Guabirá,Guaireña,Guayaquil City,Huachipato,Independiente,La Equidad,Lanús,Libertad,Macará,Montevideo City Torque,Metropolitanos,Mineros,Nacional Potosí,Newell's,Palestino,Peñarol,Puerto Cabello,Rosario Central,San Lorenzo,Sport Huancayo,Talleres,UTC,Wilstermann,Athletico Paranaense,Atlético Goianiense,Bahia,Ceará,Corinthians,Grêmio,RB Bragantino".split(","))];
+for(const k of["Liga MX","J1 League","Brazilia","America de Sud"])for(const t of m22[k])rm22[t]=rm22[t]||6;
+const EU22={"Champions League":"Manchester City,Paris Saint-Germain,RB Leipzig,Club Brugge,Liverpool,Atlético Madrid,Porto,Milan,Ajax,Sporting CP,Borussia Dortmund,Beşiktaş,Real Madrid,Inter,Șahtior Donețk,Bayern München,Benfica,Barcelona,Dinamo Kiev,Manchester United,Villarreal,Bergamo Calcio (Atalanta),Young Boys,Lille,Red Bull Salzburg,Sevilla,Wolfsburg,Juventus,Chelsea,Malmö",
+"Europa League":"Lyon,Rangers,Sparta Praga,Brøndby,Monaco,Real Sociedad,PSV,Sturm Graz,Napoli,Leicester,Spartak Moscova,Legia Varșovia,Eintracht Frankfurt,Olympiacos,Fenerbahçe,Antwerp,Latium (Lazio),Galatasaray,Marseille,Lokomotiv Moscova,Braga,Midtjylland,Bayer Leverkusen,Real Betis,Celtic,Ferencváros,West Ham,Dinamo Zagreb,Genk,Rapid Viena",
+"Conference League":"LASK,HJK Helsinki,Gent,Roma,Bodø/Glimt,AZ Alkmaar,Randers,CFR Cluj,Slavia Praga,Feyenoord,Union Berlin,Copenhaga,PAOK,Rennes,Tottenham,Vitesse,Basel"};
+const club22=new Set(Object.values(m22).flat());
+for(const k in EU22)m22[k]=EU22[k].split(",").filter(t=>club22.has(t));
+m22["Naționale"]="China,Austria,Belgia,Cehia,Danemarca,Anglia,Finlanda,Franța,Germania,Grecia,Ungaria,Islanda,Irlanda,Olanda,Irlanda de Nord,Italia,Norvegia,Polonia,Portugalia,România,Rusia,Scoția,Spania,Suedia,Ucraina,Țara Galilor,Canada,Mexic,Statele Unite,Australia,Noua Zeelandă,Argentina,Brazilia".split(",");
+for(const t of m22["Naționale"])rm22[t]=rm22[t]||6;m22[ALL]=all(m22);
+const MN22={baieti:[["General",[ALL,"Naționale"]],["Competiții europene",Object.keys(EU22)],["Ligi",[...K22,"Liga MX","J1 League","Brazilia","America de Sud"]]]};MN22.fete=MN22.baieti;
+const FC22={M:m22,Fm:m22,RM:rm22,RF:rm22,MENU:MN22};
+const D1={"Premier League":"Brentford,Norwich,Watford|Fulham,Sheffield United,West Brom",
+"Championship":"Blackpool,Fulham,Hull,Peterborough,Sheffield United,West Brom|Brentford,Norwich,Rotherham,Sheffield Wednesday,Watford,Wycombe",
+"League One":"Bolton,Cambridge United,Cheltenham,Morecambe,Rotherham,Sheffield Wednesday,Wycombe|Blackpool,Bristol Rovers,Hull,Northampton,Peterborough,Rochdale,Swindon",
+"League Two":"Bristol Rovers,Hartlepool,Northampton,Rochdale,Sutton United,Swindon|Bolton,Cambridge United,Cheltenham,Grimsby,Morecambe,Southend United",
+"La Liga":"Espanyol,Mallorca,Rayo Vallecano|Eibar,Huesca,Valladolid",
+"La Liga 2":"Amorebieta,Burgos,Eibar,Huesca,Ibiza,Real Sociedad B,Valladolid|Albacete,Castellón,Espanyol,Logroñés,Mallorca,Rayo Vallecano,Sabadell",
+"Serie A":"Empoli,Salernitana,Venezia|Benevento,Crotone,Parma","Bundesliga":"Bochum,Greuther Fürth|Schalke 04,Werder Bremen",
+"2. Bundesliga":"Dynamo Dresden,Ingolstadt,Hansa Rostock,Schalke 04,Werder Bremen|Eintracht Braunschweig,Greuther Fürth,Bochum,Osnabrück,Würzburger Kickers",
+"3. Liga":"Borussia Dortmund II,Eintracht Braunschweig,Freiburg II,Havelse,Osnabrück,Viktoria Berlin,Würzburger Kickers|Bayern München II,Dynamo Dresden,Ingolstadt,Hansa Rostock,KFC Uerdingen,Unterhaching,VfB Lübeck",
+"Ligue 1":"Clermont,Troyes|Dijon,Nîmes","Ligue 2":"Dijon,Nîmes,Bastia,Quevilly Rouen|Chambly,Clermont,Troyes,Châteauroux",
+"Eredivisie":"Go Ahead Eagles,NEC,Cambuur|ADO Den Haag,Emmen,VVV-Venlo","Liga Portugal":"Arouca,Estoril,Vizela|Farense,Nacional,Rio Ave",
+"Belgia":"Seraing,Union Saint-Gilloise|Excel Mouscron,Waasland-Beveren","Süper Lig":"Adana Demirspor,Altay,Giresunspor|Ankaragücü,Denizlispor,Erzurumspor,Gençlerbirliği",
+"Scoția":"Dundee,Hearts|Hamilton Academical,Kilmarnock","Saudi Pro League":"Al Batin,Al Tai|Al Adalah,Al Wehda","MLS":"Austin|",
+"Austria":"Austria Klagenfurt|St. Pölten","Elveția":"Grasshopper|Thun","Danemarca":"Silkeborg,Viborg|AC Horsens,Lyngby","Suedia":"Degerfors,Halmstad|Falkenberg,Helsingborg",
+"Norvegia":"Lillestrøm,Tromsø|Aalesund,Start","Polonia":"Termalica,Górnik Łęczna,Radomiak|Podbeskidzie",
+"Liga României":"FCU 1948 Craiova,CS Mioveni,Rapid București|Astra Giurgiu,Hermannstadt,Poli Iași","Irlanda":"Drogheda,Longford|Cork City,Shelbourne",
+"Argentina":"Platense,Sarmiento|","China":"Cangzhou Mighty Lions,Changchun Yatai|Jiangsu Suning,Shijiazhuang","Coreea de Sud":"Jeju,Suwon FC|Busan IPark,Sangju Sangmu"};
+const K21=K22.filter(k=>k!=="India"&&k!=="Restul lumii");
+const[m21,rm21]=build(m22,K21,D1,rm22,5);
+m21["Liga MX"]=m22["Liga MX"];m21["J1 League"]=m22["J1 League"].filter(t=>t!=="Avispa Fukuoka"&&t!=="Tokushima Vortis");
+m21["Brazilia"]="Athletico Paranaense,Atlético Mineiro,Atlético Goianiense,Bahia,Botafogo,Ceará,Coritiba,Fluminense,Fortaleza,Goiás,Grêmio,Internacional,Santos,Palmeiras".split(",");
+m21["Restul lumii"]="Monza,AEK Atena,Brescia,Chievo,ȚSKA Moscova,Dinamo Kiev,Dinamo Zagreb,Empoli,HJK Helsinki,Lecce,Lokomotiv Moscova,Olympiacos,Panathinaikos,PAOK,Șahtior Donețk,Slavia Praga,Spartak Moscova,Sparta Praga,SPAL,Viktoria Plzeň,Orlando Pirates,Kaizer Chiefs,Al Ain".split(",");
+m21["America de Sud"]=[...new Set("Alianza Lima,América de Cali,Barcelona SC,Deportivo Binacional,Boca Juniors,Bolívar,Caracas,Colo-Colo,Defensa y Justicia,Delfín,Estudiantes de Mérida,Guaraní,Independiente Medellín,Junior,LDU Quito,Libertad,Nacional Montevideo,Olimpia,Peñarol,Racing Club,River Plate,Tigre,Universidad Católica (Ecuador),Wilstermann,Athletico Paranaense,Flamengo,Grêmio,Internacional,Palmeiras,Santos,São Paulo,Mineros,Always Ready,Aragua,Argentinos Juniors,Atlético Nacional,Atlético Grau,Plaza Colonia,Aucas,Audax Italiano,Fénix,Blooming,Club Nacional,Coquimbo Unido,Emelec,Cusco,Deportivo Cali,Deportivo Pasto,El Nacional,Melgar,Huachipato,Huracán,Independiente,Lanús,Liverpool Montevideo,Llaneros,Sportivo Luqueño,Millonarios,Nacional Potosí,Oriente Petrolero,River Plate (Uruguay),Sol de América,Sport Huancayo,Universidad Católica (Chile),Unión,Unión La Calera,Vélez Sarsfield,Zamora,Atlético Mineiro,Bahia,Fluminense,Fortaleza,Goiás,Vasco da Gama".split(","))];
+for(const k of["Brazilia","Restul lumii","America de Sud","J1 League"])for(const t of m21[k])rm21[t]=rm21[t]||6;
+const EU21={"Champions League":"Bayern München,Atlético Madrid,Red Bull Salzburg,Lokomotiv Moscova,Real Madrid,Șahtior Donețk,Inter,Mönchengladbach,Manchester City,Porto,Olympiacos,Marseille,Liverpool,Ajax,Bergamo Calcio (Atalanta),Midtjylland,Sevilla,Chelsea,Rennes,Borussia Dortmund,Latium (Lazio),Club Brugge,Barcelona,Juventus,Dinamo Kiev,Paris Saint-Germain,Manchester United,RB Leipzig,Başakşehir",
+"Europa League":"Roma,Young Boys,CFR Cluj,Arsenal,Rapid Viena,Molde,Dundalk,Bayer Leverkusen,Slavia Praga,Nice,Benfica,Rangers,Standard Liège,Lech Poznań,PSV,PAOK,Granada,Napoli,Real Sociedad,AZ Alkmaar,Leicester,Braga,AEK Atena,Milan,Celtic,Sparta Praga,Lille,Villarreal,Sivasspor,Hoffenheim,Gent,Tottenham,Antwerp,LASK,Wolfsberger AC,ȚSKA Moscova,Feyenoord,Dinamo Zagreb"};
+const club21=new Set(Object.values(m21).flat());
+for(const k in EU21){m21[k]=EU21[k].split(",").filter(t=>club21.has(t));console.debug(k,EU21[k].split(",").filter(t=>!club21.has(t)).join())}
+m21["Naționale"]="Canada,Mexic,Statele Unite,Argentina,Chile,Bolivia,Columbia,Paraguay,Peru,Venezuela,Brazilia,Ecuador,Uruguay,Austria,Belgia,Cehia,Danemarca,Anglia,Finlanda,Franța,Germania,Grecia,Islanda,Irlanda,Olanda,Irlanda de Nord,Norvegia,Polonia,România,Rusia,Scoția,Spania,Suedia,Turcia,Țara Galilor,Bulgaria,Ungaria,Italia,Portugalia,Slovenia,Elveția,Camerun,Coasta de Fildeș,Egipt,Africa de Sud,China,India,Australia,Noua Zeelandă".split(",");
+for(const t of m21["Naționale"])rm21[t]=rm21[t]||6;m21[ALL]=all(m21);
+const MN21={baieti:[["General",[ALL,"Naționale"]],["Competiții europene",Object.keys(EU21)],["Ligi",[...K21,"Liga MX","J1 League","Brazilia","America de Sud","Restul lumii"]]]};MN21.fete=MN21.baieti;
+const FC21={M:m21,Fm:m21,RM:rm21,RF:rm21,MENU:MN21};
+function version(v){$("gen").disabled=v<23;if(v<23&&C.gen==="fete"){C.gen="baieti";$("gen").value="baieti";apply()}V=v;({M,Fm,RM,RF,MENU}=v===27?NEW:v===25?FC25:v===24?FC24:v===23?FC23:v===22?FC22:v===21?FC21:OLD);$("ttl").textContent=`FIFA/FC Randomize Team Selector – ${v<24?"FIFA":"FC"} ${v}`;menu();view("app")}
+$("go").onclick=spin;$("gear").onclick=()=>{for(const p of[1,2])$("l"+p).textContent=$("n"+p).value||"Player "+p;$("dlg").showModal()};menu();
 
-firebase.initializeApp({
-  apiKey: "AIzaSyC5ZLXkk2GovKkg2XBNz4amsJYU5Tzxz1c",
-  authDomain: "maghiaralectii.firebaseapp.com",
-  projectId: "maghiaralectii",
-  appId: "1:271780433884:web:e88ac0ff231d7778f44919"
-});
-const PROFESOR = "profesor@lectii.ro";
-const auth = firebase.auth(), db = firebase.firestore();
-const col = db.collection("cuvinte"), colElevi = db.collection("elevi"), colRez = db.collection("rezultate");
-const $ = id => document.getElementById(id);
-let items = [], elevi = [], prof = false, filtru = "tot", opriri = [], rez = [];
-
-function el(tag, text, cls) {
-  const e = document.createElement(tag);
-  e.textContent = text || "";
-  if (cls) e.className = cls;
-  return e;
-}
-const eroare = () => $("msg").textContent = "Nu a mers. Verifică internetul și regulile din Firebase.";
-
-let cronometru, editez = null;
-function anunta(t) {
-  $("toast").textContent = t; $("toast").hidden = false;
-  clearTimeout(cronometru);
-  cronometru = setTimeout(() => $("toast").hidden = true, 3500);
-}
-function gataEditarea() {
-  editez = null;
-  $("adauga").reset(); $("tip").disabled = false; campuri();
-  $("alegeri").querySelectorAll("input").forEach(i => i.checked = false);
-  $("publica").textContent = "Publică"; $("renunt").hidden = true;
-}
-function editeaza(c) {
-  gataEditarea();
-  editez = c.id;
-  const tip = c.tip || "cuvant", p = c.pentru || ["toti"];
-  $("tip").value = tip; $("tip").disabled = true; campuri();
-  $("a").value = tip === "cuvant" ? c.lectie : c.titlu;
-  $("linii").value = tip === "cuvant" ? c.ro + " = " + c.hu : (c.intrebari || []).map(q => q.i + " = " + q.r).join("\n");
-  $("b").value = c.detalii || ""; $("url").value = c.url || ""; $("data").value = c.data || "";
-  $("toti").checked = p.includes("toti");
-  $("alegeri").querySelectorAll("input").forEach(i => i.checked = p.includes(i.value));
-  $("publica").textContent = "Salvează modificarea"; $("renunt").hidden = false;
-  $("panou").open = true; $("panou").scrollIntoView();
-}
-function buton(text, f, cls) {
-  const b = el("button", text, cls);
-  b.type = "button"; b.onclick = f;
-  return b;
-}
-function spune(t) {
-  if (!window.speechSynthesis) return;
-  const v = new SpeechSynthesisUtterance(t);
-  v.lang = "hu-HU"; v.rate = .85;
-  speechSynthesis.cancel(); speechSynthesis.speak(v);
-}
-const curat = t => t.normalize("NFC").toLowerCase().replace(/[.!?]+$/, "").replace(/\s+/g, " ").trim();
-
-function ruleaza(titlu, intrebari, laFinal) {
-  const cutie = $("joaca"), raspunsuri = [];
-  cutie.hidden = false;
-  const inchide = () => cutie.hidden = true;
-  function pas() {
-    const n = raspunsuri.length;
-    if (n === intrebari.length) return final();
-    const f = el("form", "", "card"), i = el("input"), bara = el("progress");
-    bara.max = intrebari.length; bara.value = n;
-    i.autocomplete = "off"; i.autocapitalize = "off"; i.spellcheck = false;
-    i.setAttribute("aria-label", "Răspunsul tău");
-    const litere = el("p");
-    [..."áéíóöőúüű"].forEach(l => litere.append(buton(l, () => { i.value += l; i.focus(); })));
-    f.append(bara, el("small", titlu + " · " + (n + 1) + " din " + intrebari.length),
-      el("h2", intrebari[n].i), i, litere, el("button", "Următorul", "go"),
-      buton("Renunță", () => confirm("Renunți? Răspunsurile se pierd.") && inchide()));
-    f.onsubmit = e => { e.preventDefault(); raspunsuri.push(i.value.trim()); pas(); };
-    cutie.replaceChildren(f);
-    i.focus();
-  }
-  function final() {
-    const ok = intrebari.map((q, n) => curat(q.r) === curat(raspunsuri[n]));
-    const bune = ok.filter(Boolean).length;
-    const d = el("div", "", "card");
-    d.append(el("h2", "Ai " + bune + " din " + intrebari.length + " corecte"));
-    intrebari.forEach((q, n) => d.append(el("p", (ok[n] ? "✅ " : "❌ ") + q.i + " → " + q.r)));
-    d.append(buton("Închide", inchide, "go"));
-    cutie.replaceChildren(d);
-    if (laFinal) laFinal(bune, raspunsuri);
-  }
-  pas();
-}
-
-function incepeTest(c) {
-  if (!confirm("Ai o singură încercare. Începi testul?")) return;
-  const email = auth.currentUser.email;
-  ruleaza(c.titlu, c.intrebari, (corecte, raspunsuri) =>
-    colRez.doc(c.id + "_" + email).set({ test: c.id, email, corecte, total: c.intrebari.length, raspunsuri, creat: Date.now() })
-      .catch(() => alert("Rezultatul nu s-a salvat. Fă o captură de ecran și arată-i-o profesorului.")));
-}
-
-// mod: true = profesor, false = elev, null = poze
-function card(c, mod) {
-  const tip = c.tip || "cuvant";
-  const d = el("div", "", "card " + tip);
-  if (tip === "cuvant") {
-    d.append(el("div", c.ro), el("div", c.hu, "hu"));
-    if (mod !== null) d.append(buton("🔊 Ascultă", () => spune(c.hu)));
-  } else {
-    d.append(el("strong", ({ test: "Test: ", anunt: "Anunț: " }[tip] || "") + c.titlu));
-    if (c.data) d.append(el("small", "Data: " + c.data.split("-").reverse().join(".")));
-    if (c.detalii) d.append(el("div", c.detalii));
-    if (/^https?:\/\//i.test(c.url || "")) {
-      const a = el("a", "Deschide linkul");
-      a.href = c.url; a.target = "_blank"; a.rel = "noopener";
-      d.append(a);
-    }
-    if (c.intrebari && c.intrebari.length && mod !== null) {
-      const ale = rez.filter(x => x.test === c.id);
-      if (mod) {
-        const det = el("details");
-        det.append(el("summary", "Rezultate (" + ale.length + ")"));
-        ale.forEach(x => {
-          det.append(el("p", x.email + ": " + x.corecte + "/" + x.total + " — a răspuns: " + x.raspunsuri.join("; ")),
-            buton("Permite din nou", () => colRez.doc(x.id).delete().catch(eroare)));
-        });
-        d.append(det);
-      } else if (ale.length) d.append(el("div", "Rezultatul tău: " + ale[0].corecte + "/" + ale[0].total, "hu"));
-      else d.append(el("div"), buton("Începe testul", () => incepeTest(c), "go"));
-    }
-  }
-  if (mod) {
-    const p = c.pentru || ["toti"];
-    d.append(el("small", "Pentru: " + (p.includes("toti") ? "toți" : p.join(", "))),
-      buton("Editează", () => editeaza(c)),
-      buton("Șterge", () => confirm("Ștergi?") && col.doc(c.id).delete().catch(eroare), "del"));
-  }
-  return d;
-}
-
-function vizibile() {
-  const q = $("cauta").value.toLowerCase();
-  return items.filter(c => (filtru === "tot" || (c.tip || "cuvant") === filtru) &&
-    [c.ro, c.hu, c.lectie, c.titlu, c.detalii].join(" ").toLowerCase().includes(q));
-}
-
-function umple(tinta, lista, cuSterge) {
-  let grup;
-  const nume = c => (c.tip || "cuvant") === "cuvant" ? c.lectie : c.tip === "test" ? "Teste" : c.tip === "anunt" ? "Anunțuri" : "Linkuri";
-  [...lista].sort((x, y) => (y.tip === "anunt") - (x.tip === "anunt") || nume(x).localeCompare(nume(y), "ro") || x.creat - y.creat).forEach(c => {
-    if (nume(c) !== grup) tinta.append(el("h2", grup = nume(c)));
-    tinta.append(card(c, cuSterge));
-  });
-}
-
-function arata() {
-  $("lista").replaceChildren();
-  const v = vizibile();
-  umple($("lista"), v, prof);
-  $("stat").replaceChildren(...[["cuvant","cuvinte"],["test","teste"],["link","linkuri"]].map(([k, n]) => {
-    const d = el("div", "", "card");
-    d.append(el("b", items.filter(c => (c.tip || "cuvant") === k).length), n);
-    return d;
-  }));
-  if (!v.length) $("lista").append(el("p", "Nimic aici încă."));
-  $("file").replaceChildren(...[["tot","Tot"],["anunt","Anunțuri"],["cuvant","Cuvinte"],["test","Teste"],["link","Linkuri"]].map(([k, n]) => {
-    const b = el("button", n);
-    b.setAttribute("aria-pressed", k === filtru);
-    b.onclick = () => { filtru = k; arata(); };
-    return b;
-  }));
-}
-
-function arataElevi() {
-  $("elevi").replaceChildren(...elevi.map(e => {
-    const d = el("p", e + " "), b = el("button", "Scoate");
-    b.onclick = () => colElevi.doc(e).delete().catch(eroare);
-    d.append(b);
-    return d;
-  }));
-  const bifati = alesi();
-  $("alegeri").replaceChildren(...elevi.map(e => {
-    const l = el("label"), i = el("input");
-    i.type = "checkbox"; i.value = e; i.checked = bifati.includes(e);
-    i.onchange = () => { if (i.checked) $("toti").checked = false; };
-    l.append(i, " " + e);
-    return l;
-  }));
-}
-const alesi = () => [...$("alegeri").querySelectorAll("input:checked")].map(i => i.value);
-$("toti").onchange = () => { if ($("toti").checked) $("alegeri").querySelectorAll("input").forEach(i => i.checked = false); };
-
-function campuri() {
-  const t = $("tip").value;
-  $("a").placeholder = t === "cuvant" ? "Lecția (ex: Salutări)" : "Titlu";
-  $("linii").hidden = t === "link" || t === "anunt";
-  $("linii").required = t === "cuvant";
-  $("linii").placeholder = t === "cuvant" ? "Un cuvânt pe rând:\ncasă = ház\nmulțumesc = köszönöm"
-    : "O întrebare pe rând:\nCum se spune „apă”? = víz";
-  $("b").hidden = t === "cuvant";
-  $("b").placeholder = "Explicații (opțional)";
-  $("url").hidden = t === "cuvant";
-  $("url").required = t === "link";
-  $("url").placeholder = "Link (Wordwall, Kahoot, Forms)";
-  $("ld").hidden = t !== "test";
-}
-$("tip").onchange = campuri;
-campuri();
-
-$("adauga").onsubmit = async e => {
-  e.preventDefault();
-  const tip = $("tip").value, pentru = $("toti").checked ? ["toti"] : alesi();
-  if (!pentru.length) return alert("Alege cel puțin un elev sau „Toți elevii”.");
-  const randuri = tip === "link" || tip === "anunt" ? [] : $("linii").value.split("\n").map(x => x.trim()).filter(Boolean)
-    .map(x => x.split("=").map(y => y.trim()));
-  if (editez && tip === "cuvant" && randuri.length !== 1) return alert("La editare lasă un singur rând.");
-  if (randuri.some(x => x.length !== 2 || !x[0] || !x[1])) return alert("Fiecare rând trebuie să fie: ceva = răspuns");
-  const a = $("a").value.trim(), comun = { tip, pentru };
-  const noi = tip === "cuvant"
-    ? randuri.map(([ro, hu], n) => ({ ...comun, lectie: a, ro, hu, creat: Date.now() + n }))
-    : [{ ...comun, titlu: a, detalii: $("b").value.trim(), url: $("url").value.trim(), creat: Date.now(),
-        data: tip === "test" ? $("data").value : "", intrebari: randuri.map(([i, r]) => ({ i, r })) }];
-  try {
-    if (editez) {
-      const { creat, ...date } = noi[0];
-      await col.doc(editez).update(date);
-    } else {
-      const lot = db.batch();
-      noi.forEach(x => lot.set(col.doc(), x));
-      await lot.commit();
-    }
-    anunta(editez ? "Modificarea a fost salvată." : "Publicat.");
-    gataEditarea();
-  } catch (err) { eroare(); }
-};
-$("elevnou").onsubmit = e => {
-  e.preventDefault();
-  const m = $("elev").value.trim().toLowerCase();
-  colElevi.doc(m).set({ creat: Date.now() }).catch(eroare);
-  $("elev").value = "";
-};
-
-$("joc").onclick = () => {
-  const c = vizibile().filter(x => (x.tip || "cuvant") === "cuvant");
-  if (!c.length) return alert("Nu există cuvinte de exersat.");
-  ruleaza("Scrie în maghiară", c.sort(() => Math.random() - .5).slice(0, 10).map(x => ({ i: x.ro, r: x.hu })));
-};
-
-$("renunt").onclick = gataEditarea;
-$("vezi").onchange = () => $("parola").type = $("vezi").checked ? "text" : "password";
-
-$("carti").onclick = () => {
-  const c = vizibile().filter(x => (x.tip || "cuvant") === "cuvant").sort(() => Math.random() - .5);
-  if (!c.length) return anunta("Nu există cuvinte de exersat.");
-  let n = 0, intors = false;
-  const cutie = $("joaca");
-  function pas() {
-    const d = el("div", "", "card");
-    d.append(el("small", (n + 1) + " din " + c.length), el("h2", c[n].ro),
-      el("p", intors ? c[n].hu : "?", "hu"),
-      buton(intors ? "Ascultă" : "Întoarce", () => { if (intors) spune(c[n].hu); else { intors = true; pas(); } }),
-      buton("Următorul", () => { n = (n + 1) % c.length; intors = false; pas(); }, "go"),
-      buton("Închide", () => cutie.hidden = true));
-    cutie.replaceChildren(d);
-    cutie.hidden = false;
-  }
-  pas();
-};
-
-$("csv").onclick = () => {
-  if (!rez.length) return anunta("Nu există rezultate încă.");
-  const celula = v => '"' + String(v).replace(/^[=+\-@]/, "'$&").replace(/"/g, '""') + '"';
-  const randuri = [["Test", "Elev", "Corecte", "Total", "Data"], ...rez.map(x =>
-    [(items.find(c => c.id === x.test) || {}).titlu || "Test șters", x.email, x.corecte, x.total, new Date(x.creat).toLocaleDateString("ro-RO")])];
-  const a = el("a");
-  a.href = URL.createObjectURL(new Blob(["\ufeff" + randuri.map(l => l.map(celula).join(";")).join("\r\n")], { type: "text/csv" }));
-  a.download = "rezultate-maghiara.csv";
-  a.click();
-};
-
-$("schimba").onsubmit = e => {
-  e.preventDefault();
-  auth.currentUser.updatePassword($("noua").value)
-    .then(() => { $("noua").value = ""; anunta("Parola a fost schimbată."); })
-    .catch(x => alert(x.code === "auth/requires-recent-login" ? "Ieși din cont, intră din nou și încearcă iar." : "Parola nu s-a putut schimba."));
-};
-
-$("bpdf").onclick = () => print();
-$("bpoze").onclick = async () => {
-  const lista = vizibile();
-  if (!lista.length) return alert("Nu e nimic de salvat.");
-  const cutie = $("poze"), x = el("button", "Închide");
-  x.onclick = () => cutie.hidden = true;
-  cutie.replaceChildren(x, el("p", "Ține apăsat pe poză ca să o salvezi în galerie."));
-  cutie.hidden = false;
-  for (let i = 0; i < lista.length; i += 7) {
-    const p = el("div");
-    p.style.cssText = "position:absolute;left:-9999px;top:0;width:600px;padding:24px;background:var(--bg)";
-    umple(p, lista.slice(i, i + 7), null);
-    document.body.append(p);
-    const img = new Image();
-    img.src = (await html2canvas(p, { scale: 2 })).toDataURL("image/png");
-    p.remove();
-    cutie.append(img);
-  }
-};
-
-auth.onAuthStateChanged(u => {
-  opriri.forEach(f => f()); opriri = [];
-  items = []; elevi = []; rez = [];
-  $("joaca").hidden = true;
-  $("joaca").replaceChildren();
-  $("lista").replaceChildren();
-  prof = !!u && u.email === PROFESOR;
-  $("login").hidden = !!u;
-  $("app").hidden = !u;
-  $("profesor").hidden = !prof;
-  $("poze").hidden = true;
-  $("msg").textContent = "";
-  $("parola").value = "";
-  gataEditarea();
-  $("noua").value = "";
-  arata(); arataElevi();
-  if (!u) return;
-  $("rol").textContent = prof ? "Cont de profesor" : "Cont de elev: " + u.email;
-  // elevul cere doar ce e pentru toți sau pentru el
-  const cereri = prof ? [col] : ["toti", u.email].map(v => col.where("pentru", "array-contains", v));
-  const parti = [];
-  cereri.forEach((q, n) => opriri.push(q.onSnapshot(s => {
-    parti[n] = s.docs.map(d => ({ id: d.id, ...d.data() }));
-    items = [...new Map(parti.flat().map(c => [c.id, c])).values()];
-    // cuvintele vechi, fără destinatar, devin vizibile tuturor
-    if (prof) items.filter(c => !c.pentru).forEach(c => col.doc(c.id).update({ pentru: ["toti"] }).catch(eroare));
-    arata();
-  }, eroare)));
-  opriri.push((prof ? colRez : colRez.where("email", "==", u.email)).onSnapshot(s => {
-    rez = s.docs.map(d => ({ id: d.id, ...d.data() }));
-    arata();
-  }, eroare));
-  if (prof) opriri.push(colElevi.onSnapshot(s => { elevi = s.docs.map(d => d.id); arataElevi(); }, eroare));
-});
-$("login").onsubmit = e => {
-  e.preventDefault();
-  auth.signInWithEmailAndPassword($("email").value, $("parola").value)
-    .catch(() => alert("Email sau parolă greșită."));
-};
-$("iesi").onclick = () => auth.signOut();
+// Pune aici adresa bazei de date Firebase (Realtime Database), între ghilimele
+const DB_URL="https://randomfootballteams-default-rtdb.europe-west1.firebasedatabase.app";
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}return null};
+let PID=LS("pid");if(!PID){PID="p"+Math.random().toString(36).slice(2,12);LS("pid",PID)}
+let CODE=LS("cod"),last_="",poll,reveal=false;const typed={};
+const say=t=>$("onMsg").textContent=t;
+async function api(path,opt){if(!DB_URL)throw new Error("Campionatul online nu e conectat încă la baza de date.");
+let r;try{r=await fetch(`${DB_URL.replace(/\/$/,"")}/campionate/${path}.json`,opt)}catch(e){throw new Error("Nu mă pot conecta. Verifică internetul. Pe linkul din Claude nu merge, folosește linkul de GitHub.")}
+if(r.status===412)return{clash:true};if(!r.ok)throw new Error("Baza de date a refuzat cererea. Verifică regulile din Firebase.");
+return{data:await r.json(),tag:r.headers.get("ETag")}}
+async function addMe(code,name){for(let i=0;i<8;i++){
+const base=(await api(code)).data;if(!base)throw new Error("Nu există niciun campionat cu acest cod.");
+const{data,tag}=await api(code+"/players",{headers:{"X-Firebase-ETag":"true"}}),P=data||{};if(P[PID])return false;
+const used=Object.values(P).map(q=>q.t),free=base.pool.filter(x=>!used.includes(x[0]));if(!free.length)throw new Error("Nu mai sunt echipe libere.");
+const[t,st]=rnd(free);P[PID]={n:name,t,s:st,at:Date.now()};
+if(!(await api(code+"/players",{method:"PUT",headers:{"if-match":tag},body:JSON.stringify(P)})).clash)return true}
+throw new Error("Au intrat mai mulți deodată. Mai încearcă o dată.")}
+function busy(v){$("onNew").disabled=$("onEnter").disabled=v}
+async function enter(code,isNew){const name=$("onName").value.trim();if(!name)return say("Scrie mai întâi numele tău.");
+busy(true);say("Se încarcă...");
+try{if(isNew){const all=pool().map(t=>[t,stars(t)]);if(all.length<2)throw new Error("Prea puține echipe. Alege altă secțiune.");
+const A_="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";do code=Array.from({length:6},()=>rnd(A_)).join("");while((await api(code)).data);
+await api(code,{method:"PUT",body:JSON.stringify({host:PID,joc:`${V<24?"FIFA":"FC"} ${V} · ${cur}`,pool:all,started:false})})}
+reveal=await addMe(code,name);CODE=code;LS("cod",code);LS("onName",name);say("");await remember(code);last_="";await refresh()}
+catch(e){say(e.message)}busy(false)}
+function draw(c){const box=$("onBox");box.replaceChildren();$("onJoin").hidden=true;
+const P=c.players||{},ids=Object.keys(P).sort((a,b)=>P[a].at-P[b].at),me=P[PID];if(!me)return leave();
+const head=()=>box.append(mk("p",`Cod: ${CODE} (${c.joc})`));
+if(reveal){const d=mk("div","");d.className="duel";d.append(mk("p","Echipa ta este"),mk("h2",`${me.t} ${me.s}`),mk("button","Continuare",()=>{reveal=false;draw(c)}));head();box.append(d);return}
+head();box.append(mk("button","Trimite codul",()=>send(`Intră în campionatul meu FC! Cod: ${CODE}`)),mk("button","Ieși",leave));
+box.append(mk("h2",`Jucători (${ids.length})`));
+if(!c.started){for(const i of ids)box.append(mk("p",`${P[i].n}: ${P[i].t} ${P[i].s}`));
+if(c.host===PID){const b=mk("button","Generează meciurile",async()=>{try{await api(CODE,{method:"PATCH",body:'{"started":true}'});refresh()}catch(e){say(e.message)}});b.disabled=ids.length<2;box.append(b)}
+else box.append(mk("p","Așteptăm ca gazda să genereze meciurile."));return}
+const R={};for(const i of ids)R[i]={n:P[i].n,t:P[i].t,j:0,v:0,e:0,i:0,gm:0,gp:0,pt:0};
+const M_=[];for(let a=0;a<ids.length;a++)for(let b=a+1;b<ids.length;b++){const k=[ids[a],ids[b]].sort(),key=k.join("_"),g=(c.scores||{})[key];M_.push({k,key,g});
+if(g)k.forEach((id,x)=>{const t=R[id];t.j++;t.gm+=g[x];t.gp+=g[1-x];if(g[x]>g[1-x]){t.v++;t.pt+=3}else if(g[x]===g[1-x]){t.e++;t.pt++}else t.i++})}
+const tb=mk("table",""),row=(v,tag)=>{const tr=mk("tr","");tr.append(...v.map(x=>mk(tag,x)));tb.append(tr)};
+row(["Jucător","M","V","E","Î","Gol","Pct"],"th");for(const t of Object.values(R).sort((a,b)=>b.pt-a.pt||(b.gm-b.gp)-(a.gm-a.gp)||b.gm-a.gm))row([`${t.n} (${t.t})`,t.j,t.v,t.e,t.i,`${t.gm}:${t.gp}`,t.pt],"td");
+const w=mk("div","");w.className="wide";w.append(tb);box.append(w,mk("h2","Meciuri"));
+const save=async(key,val)=>{try{await api(`${CODE}/scores/${key}`,{method:val?"PUT":"DELETE",body:val&&JSON.stringify(val)});refresh()}catch(e){say(e.message)}};
+for(const m of M_){const[a,b]=m.k.map(i=>P[i]),d=mk("div","");d.className="duel";d.append(mk("p",`${a.n} (${a.t}) vs ${b.n} (${b.t})`));
+const may=m.k.includes(PID)||c.host===PID;
+if(m.g){d.append(mk("p",`Scor: ${m.g[0]}-${m.g[1]}`));if(may)d.append(mk("button","Corectează",()=>save(m.key,null)))}
+else if(may){const f=[a,b].map((q,x)=>{const i=mk("input","");i.type="number";i.min=0;i.inputMode="numeric";i.className="gol";i.value=typed[m.key+x]||"";i.oninput=()=>typed[m.key+x]=i.value;i.setAttribute("aria-label",`Goluri ${q.n}`);return i});
+d.append(...f,mk("button","Salvează",()=>{if(f.some(i=>i.value===""||i.value<0))return;save(m.key,f.map(i=>Math.floor(+i.value)))}))}
+else d.append(mk("p","Nejucat"));box.append(d)}}
+async function refresh(){clearTimeout(poll);if(!CODE)return;
+try{const c=(await api(CODE)).data;if(!c){leave();return say("Campionatul nu mai există.")}
+const j=JSON.stringify(c)+reveal;if(j!==last_){last_=j;draw(c)}say("")}catch(e){say(e.message)}
+if(CODE)poll=setTimeout(refresh,5000)}
+function leave(){clearTimeout(poll);if(CODE)LS("ultim",CODE);CODE=null;LS("cod",null);last_="";$("onBox").replaceChildren();$("onJoin").hidden=false;$("onCode").value=LS("ultim")||""}
+$("onName").value=LS("onName")||"";
+$("onNew").onclick=()=>enter(null,true);
+$("onEnter").onclick=()=>{const c=$("onCode").value.trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(c))return say("Codul are 6 caractere.");enter(c,false)};
+const API_KEY="AIzaSyDeam1OBsOoX0jn3Z3Tgvx-LqxOBOh9R6g";
+const ANON=PID;let ACC=null;try{ACC=JSON.parse(LS("cont"))}catch(e){}if(ACC)PID=ACC.uid;
+const tell=t=>$("accMsg").textContent=t;
+const ERR={EMAIL_EXISTS:"Există deja un cont cu acest email.",INVALID_LOGIN_CREDENTIALS:"Email sau parolă greșită.",INVALID_EMAIL:"Emailul nu e scris corect.",WEAK_PASSWORD:"Parola trebuie să aibă minimum 6 caractere.",MISSING_PASSWORD:"Scrie parola.",TOO_MANY_ATTEMPTS_TRY_LATER:"Prea multe încercări. Mai așteaptă puțin."};
+async function auth(what,body){let r;try{r=await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:${what}?key=${API_KEY}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})}catch(e){throw new Error("Nu mă pot conecta. Contul merge pe linkul de GitHub.")}
+const d=await r.json();if(!r.ok){const c=((d.error||{}).message||"").split(" ")[0];throw new Error(ERR[c]||"Nu a mers: "+c)}return d}
+const keepAcc=()=>LS("cont",ACC&&JSON.stringify(ACC));
+async function token(){if(Date.now()<ACC.exp)return ACC.id;
+const r=await fetch(`https://securetoken.googleapis.com/v1/token?key=${API_KEY}`,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:`grant_type=refresh_token&refresh_token=${encodeURIComponent(ACC.ref)}`}),d=await r.json();
+if(!r.ok)throw new Error("Sesiunea a expirat. Ieși din cont și intră din nou.");ACC.id=d.id_token;ACC.ref=d.refresh_token;ACC.exp=Date.now()+(d.expires_in-60)*1000;keepAcc();return ACC.id}
+async function mine(path,opt){const r=await fetch(`${DB_URL}/users/${ACC.uid}/camp${path}.json?auth=${await token()}`,opt);if(!r.ok)throw new Error("Nu pot salva în cont. Verifică regulile din Firebase.");return r.json()}
+async function remember(code){if(!ACC)return;try{const joc=(await api(code+"/joc")).data;await mine("/"+code,{method:"PUT",body:JSON.stringify({joc,at:Date.now()})});await list()}catch(e){tell(e.message)}}
+async function list(){const box=$("accList");if(!ACC)return box.replaceChildren();
+try{const d=await mine("")||{};box.replaceChildren();const K=Object.keys(d).sort((a,b)=>d[b].at-d[a].at);
+if(!K.length)box.append(mk("p","Încă nu ai niciun campionat salvat."));
+for(const k of K)box.append(mk("button",`${k} · ${d[k].joc}`,()=>{CODE=k;LS("cod",k);last_="";reveal=false;refresh()}))}catch(e){tell(e.message)}}
+function account(){$("accOut").hidden=!!ACC;$("accYes").hidden=!ACC;$("accWho").textContent=ACC?`Conectat ca ${ACC.email}`:"";list()}
+async function sign(what){tell("Se încarcă...");
+try{const email=$("accMail").value.trim(),d=await auth(what,{email,password:$("accPass").value,returnSecureToken:true});
+leave();ACC={uid:d.localId,email:d.email,id:d.idToken,ref:d.refreshToken,exp:Date.now()+(d.expiresIn-60)*1000};PID=ACC.uid;keepAcc();$("accPass").value="";tell("");account()}catch(e){tell(e.message)}}
+$("accIn").onclick=()=>sign("signInWithPassword");
+$("accNew").onclick=()=>sign("signUp");
+$("accReset").onclick=async()=>{try{await auth("sendOobCode",{requestType:"PASSWORD_RESET",email:$("accMail").value.trim()});tell("Dacă există un cont cu acest email, primești un link de resetare. Verifică și Spam.")}catch(e){tell(e.message)}};
+$("accExit").onclick=()=>{leave();ACC=null;keepAcc();PID=ANON;tell("");account()};
+account();
+if(CODE){$("onJoin").hidden=true;if(DB_URL)refresh();else leave()}
 </script>
 </body>
 </html>
