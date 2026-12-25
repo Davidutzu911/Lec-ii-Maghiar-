@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Maghiară">
 <title>Lecții de maghiară</title>
 <style>
 :root{--bg:#eef4f0;--card:#fff;--fg:#14261d;--line:#d3e0d8;--red:#a3192e;--green:#17633f;color-scheme:light dark}
@@ -28,10 +30,21 @@ label{display:block;padding:4px 0}
 #poze{position:fixed;inset:0;overflow:auto;background:var(--bg);padding:16px}
 #poze img{width:100%;margin-top:12px}
 @media print{form,details,nav,.bar,#cine,#joc,.del,#cauta,#poze{display:none!important}:root{--bg:#fff;--card:#fff;--fg:#000;--red:#a3192e;--green:#17633f}}
+header{border-radius:0 0 22px 22px;box-shadow:0 8px 20px #0003}
+header small{font:400 .95rem system-ui;opacity:.9}
+.card{box-shadow:0 2px 8px #0000000f}
+.card button{margin:8px 8px 0 0;padding:6px 12px}
+nav{position:sticky;top:0;background:var(--bg);padding:8px 0;margin-top:6px}
+nav button{border-radius:99px;padding:7px 14px}
+#stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+#stat div{text-align:center;margin:0}#stat b{display:block;font-size:1.6rem;color:var(--green)}
+#joaca{position:fixed;inset:0;overflow:auto;background:var(--bg);padding:20px 16px}
+progress{width:100%;accent-color:#1f6b45}
+@media print{#joaca,.card button{display:none!important}}
 </style>
 </head>
 <body>
-<header>Lecții de maghiară</header>
+<header>Lecții de maghiară<small style="display:block">Tanuljunk magyarul! Să învățăm maghiară!</small></header>
 <p id="msg" role="status"></p>
 <form id="login" class="card">
 <p>Intră cu contul de profesor sau de elev.</p>
@@ -46,6 +59,7 @@ label{display:block;padding:4px 0}
 <form id="adauga">
 <select id="tip" aria-label="Ce adaugi"><option value="cuvant">Cuvânt</option><option value="test">Test</option><option value="link">Link interactiv</option></select>
 <input id="a" required>
+<textarea id="linii" rows="5"></textarea>
 <input id="b">
 <input id="url" type="url" placeholder="Link (https://…)">
 <label id="ld">Data testului<input id="data" type="date"></label>
@@ -59,6 +73,7 @@ label{display:block;padding:4px 0}
 <small>Contul și parola se creează separat, în Firebase → Authentication.</small>
 <div id="elevi"></div></details>
 </div>
+<div id="stat"></div>
 <p class="bar"><button class="pdf" id="bpdf">Descarcă PDF</button> <button class="go" id="bpoze">Salvează ca poze</button></p>
 <nav id="file"></nav>
 <input id="cauta" type="search" placeholder="Caută">
@@ -66,6 +81,7 @@ label{display:block;padding:4px 0}
 <main id="lista"></main>
 </div>
 <div id="poze" hidden></div>
+<div id="joaca" hidden></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -80,9 +96,9 @@ firebase.initializeApp({
 });
 const PROFESOR = "profesor@lectii.ro";
 const auth = firebase.auth(), db = firebase.firestore();
-const col = db.collection("cuvinte"), colElevi = db.collection("elevi");
+const col = db.collection("cuvinte"), colElevi = db.collection("elevi"), colRez = db.collection("rezultate");
 const $ = id => document.getElementById(id);
-let items = [], elevi = [], prof = false, filtru = "tot", opriri = [];
+let items = [], elevi = [], prof = false, filtru = "tot", opriri = [], rez = [];
 
 function el(tag, text, cls) {
   const e = document.createElement(tag);
@@ -92,26 +108,94 @@ function el(tag, text, cls) {
 }
 const eroare = () => $("msg").textContent = "Nu a mers. Verifică internetul și regulile din Firebase.";
 
-function card(c, cuSterge) {
+function buton(text, f, cls) {
+  const b = el("button", text, cls);
+  b.type = "button"; b.onclick = f;
+  return b;
+}
+function spune(t) {
+  if (!window.speechSynthesis) return;
+  const v = new SpeechSynthesisUtterance(t);
+  v.lang = "hu-HU"; v.rate = .85;
+  speechSynthesis.cancel(); speechSynthesis.speak(v);
+}
+const curat = t => t.normalize("NFC").toLowerCase().replace(/[.!?]+$/, "").replace(/\s+/g, " ").trim();
+
+function ruleaza(titlu, intrebari, laFinal) {
+  const cutie = $("joaca"), raspunsuri = [];
+  cutie.hidden = false;
+  const inchide = () => cutie.hidden = true;
+  function pas() {
+    const n = raspunsuri.length;
+    if (n === intrebari.length) return final();
+    const f = el("form", "", "card"), i = el("input"), bara = el("progress");
+    bara.max = intrebari.length; bara.value = n;
+    i.autocomplete = "off"; i.autocapitalize = "off"; i.spellcheck = false;
+    i.setAttribute("aria-label", "Răspunsul tău");
+    const litere = el("p");
+    [..."áéíóöőúüű"].forEach(l => litere.append(buton(l, () => { i.value += l; i.focus(); })));
+    f.append(bara, el("small", titlu + " · " + (n + 1) + " din " + intrebari.length),
+      el("h2", intrebari[n].i), i, litere, el("button", "Următorul", "go"),
+      buton("Renunță", () => confirm("Renunți? Răspunsurile se pierd.") && inchide()));
+    f.onsubmit = e => { e.preventDefault(); raspunsuri.push(i.value.trim()); pas(); };
+    cutie.replaceChildren(f);
+    i.focus();
+  }
+  function final() {
+    const ok = intrebari.map((q, n) => curat(q.r) === curat(raspunsuri[n]));
+    const bune = ok.filter(Boolean).length;
+    const d = el("div", "", "card");
+    d.append(el("h2", "Ai " + bune + " din " + intrebari.length + " corecte"));
+    intrebari.forEach((q, n) => d.append(el("p", (ok[n] ? "✅ " : "❌ ") + q.i + " → " + q.r)));
+    d.append(buton("Închide", inchide, "go"));
+    cutie.replaceChildren(d);
+    if (laFinal) laFinal(bune, raspunsuri);
+  }
+  pas();
+}
+
+function incepeTest(c) {
+  if (!confirm("Ai o singură încercare. Începi testul?")) return;
+  const email = auth.currentUser.email;
+  ruleaza(c.titlu, c.intrebari, (corecte, raspunsuri) =>
+    colRez.doc(c.id + "_" + email).set({ test: c.id, email, corecte, total: c.intrebari.length, raspunsuri, creat: Date.now() })
+      .catch(() => alert("Rezultatul nu s-a salvat. Fă o captură de ecran și arată-i-o profesorului.")));
+}
+
+// mod: true = profesor, false = elev, null = poze
+function card(c, mod) {
   const tip = c.tip || "cuvant";
   const d = el("div", "", "card " + tip);
-  if (tip === "cuvant") d.append(el("div", c.ro), el("div", c.hu, "hu"));
-  else {
+  if (tip === "cuvant") {
+    d.append(el("div", c.ro), el("div", c.hu, "hu"));
+    if (mod !== null) d.append(buton("🔊 Ascultă", () => spune(c.hu)));
+  } else {
     d.append(el("strong", (tip === "test" ? "Test: " : "") + c.titlu));
     if (c.data) d.append(el("small", "Data: " + c.data.split("-").reverse().join(".")));
     if (c.detalii) d.append(el("div", c.detalii));
     if (/^https?:\/\//i.test(c.url || "")) {
-      const a = el("a", tip === "test" ? "Deschide testul" : "Deschide linkul");
+      const a = el("a", "Deschide linkul");
       a.href = c.url; a.target = "_blank"; a.rel = "noopener";
       d.append(a);
     }
+    if (c.intrebari && c.intrebari.length && mod !== null) {
+      const ale = rez.filter(x => x.test === c.id);
+      if (mod) {
+        const det = el("details");
+        det.append(el("summary", "Rezultate (" + ale.length + ")"));
+        ale.forEach(x => {
+          det.append(el("p", x.email + ": " + x.corecte + "/" + x.total + " — a răspuns: " + x.raspunsuri.join("; ")),
+            buton("Permite din nou", () => colRez.doc(x.id).delete().catch(eroare)));
+        });
+        d.append(det);
+      } else if (ale.length) d.append(el("div", "Rezultatul tău: " + ale[0].corecte + "/" + ale[0].total, "hu"));
+      else d.append(el("div"), buton("Începe testul", () => incepeTest(c), "go"));
+    }
   }
-  if (cuSterge) {
+  if (mod) {
     const p = c.pentru || ["toti"];
-    d.append(el("small", "Pentru: " + (p.includes("toti") ? "toți" : p.join(", "))));
-    const b = el("button", "Șterge", "del");
-    b.onclick = () => confirm("Ștergi?") && col.doc(c.id).delete().catch(eroare);
-    d.append(b);
+    d.append(el("small", "Pentru: " + (p.includes("toti") ? "toți" : p.join(", "))),
+      buton("Șterge", () => confirm("Ștergi?") && col.doc(c.id).delete().catch(eroare), "del"));
   }
   return d;
 }
@@ -135,6 +219,11 @@ function arata() {
   $("lista").replaceChildren();
   const v = vizibile();
   umple($("lista"), v, prof);
+  $("stat").replaceChildren(...[["cuvant","cuvinte"],["test","teste"],["link","linkuri"]].map(([k, n]) => {
+    const d = el("div", "", "card");
+    d.append(el("b", items.filter(c => (c.tip || "cuvant") === k).length), n);
+    return d;
+  }));
   if (!v.length) $("lista").append(el("p", "Nimic aici încă."));
   $("file").replaceChildren(...[["tot","Tot"],["cuvant","Cuvinte"],["test","Teste"],["link","Linkuri"]].map(([k, n]) => {
     const b = el("button", n);
@@ -166,26 +255,39 @@ $("toti").onchange = () => { if ($("toti").checked) $("alegeri").querySelectorAl
 function campuri() {
   const t = $("tip").value;
   $("a").placeholder = t === "cuvant" ? "Lecția (ex: Salutări)" : "Titlu";
-  $("b").placeholder = t === "cuvant" ? "Cuvântul în română" : "Explicații (opțional)";
-  $("b").required = t === "cuvant";
-  $("url").placeholder = t === "cuvant" ? "Traducerea în maghiară" : "Link (Google Forms, Wordwall, Kahoot)";
-  $("url").type = t === "cuvant" ? "text" : "url";
-  $("url").required = t !== "test";
+  $("linii").hidden = t === "link";
+  $("linii").required = t === "cuvant";
+  $("linii").placeholder = t === "cuvant" ? "Un cuvânt pe rând:\ncasă = ház\nmulțumesc = köszönöm"
+    : "O întrebare pe rând:\nCum se spune „apă”? = víz";
+  $("b").hidden = t === "cuvant";
+  $("b").placeholder = "Explicații (opțional)";
+  $("url").hidden = t === "cuvant";
+  $("url").required = t === "link";
+  $("url").placeholder = "Link (Wordwall, Kahoot, Forms)";
   $("ld").hidden = t !== "test";
 }
-$("tip").onchange = () => { $("url").value = ""; campuri(); };
+$("tip").onchange = campuri;
 campuri();
 
-$("adauga").onsubmit = e => {
+$("adauga").onsubmit = async e => {
   e.preventDefault();
   const tip = $("tip").value, pentru = $("toti").checked ? ["toti"] : alesi();
   if (!pentru.length) return alert("Alege cel puțin un elev sau „Toți elevii”.");
-  const a = $("a").value.trim(), b = $("b").value.trim(), u = $("url").value.trim();
-  const date = tip === "cuvant" ? { lectie: a, ro: b, hu: u }
-    : { titlu: a, detalii: b, url: u, data: tip === "test" ? $("data").value : "" };
-  col.add({ tip, pentru, creat: Date.now(), ...date }).catch(eroare);
-  $("b").value = $("url").value = "";
-  alert("Publicat!");
+  const randuri = tip === "link" ? [] : $("linii").value.split("\n").map(x => x.trim()).filter(Boolean)
+    .map(x => x.split("=").map(y => y.trim()));
+  if (randuri.some(x => x.length !== 2 || !x[0] || !x[1])) return alert("Fiecare rând trebuie să fie: ceva = răspuns");
+  const a = $("a").value.trim(), comun = { tip, pentru };
+  const noi = tip === "cuvant"
+    ? randuri.map(([ro, hu], n) => ({ ...comun, lectie: a, ro, hu, creat: Date.now() + n }))
+    : [{ ...comun, titlu: a, detalii: $("b").value.trim(), url: $("url").value.trim(), creat: Date.now(),
+        data: tip === "test" ? $("data").value : "", intrebari: randuri.map(([i, r]) => ({ i, r })) }];
+  try {
+    const lot = db.batch();
+    noi.forEach(x => lot.set(col.doc(), x));
+    await lot.commit();
+    $("linii").value = $("b").value = $("url").value = "";
+    alert("Publicat!");
+  } catch (err) { eroare(); }
 };
 $("elevnou").onsubmit = e => {
   e.preventDefault();
@@ -197,15 +299,7 @@ $("elevnou").onsubmit = e => {
 $("joc").onclick = () => {
   const c = vizibile().filter(x => (x.tip || "cuvant") === "cuvant");
   if (!c.length) return alert("Nu există cuvinte de exersat.");
-  let bune = 0;
-  const amestec = [...c].sort(() => Math.random() - .5).slice(0, 10);
-  for (let i = 0; i < amestec.length; i++) {
-    const r = prompt("Cum se spune în maghiară: " + amestec[i].ro + "?");
-    if (r === null) return;
-    if (r.trim().toLowerCase() === amestec[i].hu.trim().toLowerCase()) bune++;
-    else alert("Corect era: " + amestec[i].hu);
-  }
-  alert("Ai " + bune + " din " + amestec.length + " corecte.");
+  ruleaza("Scrie în maghiară", c.sort(() => Math.random() - .5).slice(0, 10).map(x => ({ i: x.ro, r: x.hu })));
 };
 
 $("bpdf").onclick = () => print();
@@ -219,7 +313,7 @@ $("bpoze").onclick = async () => {
   for (let i = 0; i < lista.length; i += 7) {
     const p = el("div");
     p.style.cssText = "position:absolute;left:-9999px;top:0;width:600px;padding:24px;background:var(--bg)";
-    umple(p, lista.slice(i, i + 7), false);
+    umple(p, lista.slice(i, i + 7), null);
     document.body.append(p);
     const img = new Image();
     img.src = (await html2canvas(p, { scale: 2 })).toDataURL("image/png");
@@ -230,7 +324,10 @@ $("bpoze").onclick = async () => {
 
 auth.onAuthStateChanged(u => {
   opriri.forEach(f => f()); opriri = [];
-  items = []; elevi = [];
+  items = []; elevi = []; rez = [];
+  $("joaca").hidden = true;
+  $("joaca").replaceChildren();
+  $("lista").replaceChildren();
   prof = !!u && u.email === PROFESOR;
   $("login").hidden = !!u;
   $("app").hidden = !u;
@@ -251,6 +348,10 @@ auth.onAuthStateChanged(u => {
     if (prof) items.filter(c => !c.pentru).forEach(c => col.doc(c.id).update({ pentru: ["toti"] }).catch(eroare));
     arata();
   }, eroare)));
+  opriri.push((prof ? colRez : colRez.where("email", "==", u.email)).onSnapshot(s => {
+    rez = s.docs.map(d => ({ id: d.id, ...d.data() }));
+    arata();
+  }, eroare));
   if (prof) opriri.push(colElevi.onSnapshot(s => { elevi = s.docs.map(d => d.id); arataElevi(); }, eroare));
 });
 $("login").onsubmit = e => {
