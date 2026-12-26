@@ -61,7 +61,7 @@ progress{width:100%;accent-color:#1f6b45}
 <div id="profesor">
 <details class="card" id="panou"><summary>Adaugă ceva nou</summary>
 <form id="adauga">
-<select id="tip" aria-label="Ce adaugi"><option value="cuvant">Cuvinte</option><option value="anunt">Anunț</option><option value="test">Test</option><option value="link">Link interactiv</option></select>
+<select id="tip" aria-label="Ce adaugi"><option value="cuvant">Cuvinte</option><option value="anunt">Anunț</option><option value="test">Test</option><option value="tema">Temă pentru acasă</option><option value="link">Link interactiv</option></select>
 <input id="a" required>
 <textarea id="linii" rows="5"></textarea>
 <input id="b">
@@ -251,7 +251,7 @@ function vizibile() {
 
 function umple(tinta, lista, cuSterge) {
   let grup;
-  const nume = c => (c.tip || "cuvant") === "cuvant" ? c.lectie : c.tip === "test" ? "Teste" : c.tip === "anunt" ? "Anunțuri" : "Linkuri";
+  const nume = c => (c.tip || "cuvant") === "cuvant" ? c.lectie : c.tip === "test" ? "Teste" : c.tip === "anunt" ? "Anunțuri" : c.tip === "tema" ? "Teme" : "Linkuri";
   [...lista].sort((x, y) => (y.tip === "anunt") - (x.tip === "anunt") || nume(x).localeCompare(nume(y), "ro") || x.creat - y.creat).forEach(c => {
     if (nume(c) !== grup) tinta.append(el("h2", grup = nume(c)));
     tinta.append(card(c, cuSterge));
@@ -268,7 +268,7 @@ function arata() {
     return d;
   }));
   if (!v.length) $("lista").append(el("p", "Nimic aici încă."));
-  $("file").replaceChildren(...[["tot","Tot"],["anunt","Anunțuri"],["cuvant","Cuvinte"],["test","Teste"],["link","Linkuri"]].map(([k, n]) => {
+  $("file").replaceChildren(...[["tot","Tot"],["anunt","Anunțuri"],["cuvant","Cuvinte"],["test","Teste"],["tema","Teme"],["link","Linkuri"]].map(([k, n]) => {
     const b = el("button", n);
     b.setAttribute("aria-pressed", k === filtru);
     b.onclick = () => { filtru = k; arata(); };
@@ -298,7 +298,7 @@ $("toti").onchange = () => { if ($("toti").checked) $("alegeri").querySelectorAl
 function campuri() {
   const t = $("tip").value;
   $("a").placeholder = t === "cuvant" ? "Lecția (ex: Salutări)" : "Titlu";
-  $("linii").hidden = t === "link" || t === "anunt";
+  $("linii").hidden = t === "link" || t === "anunt" || t === "tema";
   $("linii").required = t === "cuvant";
   $("linii").placeholder = t === "cuvant" ? "Un cuvânt pe rând:\ncasă = ház\nmulțumesc = köszönöm"
     : "O întrebare pe rând:\nCum se spune „apă”? = víz";
@@ -307,7 +307,8 @@ function campuri() {
   $("url").hidden = t === "cuvant";
   $("url").required = t === "link";
   $("url").placeholder = "Link (Wordwall, Kahoot, Forms)";
-  $("ld").hidden = t !== "test";
+  $("ld").hidden = t !== "test" && t !== "tema";
+  $("ld").firstChild.textContent = t === "tema" ? "Termen de predare" : "Data testului";
 }
 $("tip").onchange = campuri;
 campuri();
@@ -316,7 +317,7 @@ $("adauga").onsubmit = async e => {
   e.preventDefault();
   const tip = $("tip").value, pentru = $("toti").checked ? ["toti"] : alesi();
   if (!pentru.length) return alert("Alege cel puțin un elev sau „Toți elevii”.");
-  const randuri = tip === "link" || tip === "anunt" ? [] : $("linii").value.split("\n").map(x => x.trim()).filter(Boolean)
+  const randuri = tip === "link" || tip === "anunt" || tip === "tema" ? [] : $("linii").value.split("\n").map(x => x.trim()).filter(Boolean)
     .map(x => x.split("=").map(y => y.trim()));
   if (editez && tip === "cuvant" && randuri.length !== 1) return alert("La editare lasă un singur rând.");
   if (randuri.some(x => x.length !== 2 || !x[0] || !x[1])) return alert("Fiecare rând trebuie să fie: ceva = răspuns");
@@ -324,7 +325,7 @@ $("adauga").onsubmit = async e => {
   const noi = tip === "cuvant"
     ? randuri.map(([ro, hu], n) => ({ ...comun, lectie: a, ro, hu, creat: Date.now() + n }))
     : [{ ...comun, titlu: a, detalii: $("b").value.trim(), url: $("url").value.trim(), creat: Date.now(),
-        data: tip === "test" ? $("data").value : "", intrebari: randuri.map(([i, r]) => ({ i, r })) }];
+        data: tip === "test" || tip === "tema" ? $("data").value : "", intrebari: randuri.map(([i, r]) => ({ i, r })) }];
   try {
     if (editez) {
       const { creat, ...date } = noi[0];
@@ -684,6 +685,79 @@ $("csv").after(buton("Copie de siguranță a cuvintelor", () => {
   a.download = "cuvinte-maghiara.csv";
   a.click();
 }));
+</script>
+<script>
+const colPredari = db.collection("predari");
+let predari = [], opresteTeme = null;
+const ciorne = {};
+
+function camp(cheieCiorna, initial, eticheta) {
+  const t = el("textarea");
+  t.rows = 3; t.setAttribute("aria-label", eticheta); t.placeholder = eticheta;
+  t.value = ciorne[cheieCiorna] ?? initial;
+  t.oninput = () => ciorne[cheieCiorna] = t.value;
+  return t;
+}
+const cardBaza = card;
+card = (c, mod) => {
+  const d = cardBaza(c, mod);
+  if (c.tip !== "tema") return d;
+  d.querySelector("strong").textContent = "Temă: " + c.titlu;
+  if (mod === null) return d;
+  const ale = predari.filter(x => x.tema === c.id);
+  if (mod) {
+    const det = el("details");
+    det.open = !!ciorne["deschis" + c.id];
+    det.ontoggle = () => ciorne["deschis" + c.id] = det.open;
+    det.append(el("summary", "Teme primite (" + ale.length + ", necorectate " + ale.filter(x => !x.nota).length + ")"));
+    ale.forEach(x => {
+      const nota = el("select"), com = camp("com" + x.id, x.comentariu || "", "Comentariu pentru elev");
+      nota.setAttribute("aria-label", "Nota");
+      for (let n = 0; n <= 10; n++) { const o = el("option", n ? "Nota " + n : "Alege nota"); o.value = n || ""; nota.append(o); }
+      nota.value = ciorne["nota" + x.id] ?? x.nota ?? "";
+      nota.onchange = () => ciorne["nota" + x.id] = nota.value;
+      det.append(el("strong", x.email), el("p", x.text), nota, com, buton("Salvează nota", () => {
+        if (!nota.value) return anunta("Alege nota.");
+        colPredari.doc(x.id).update({ nota: Number(nota.value), comentariu: com.value.trim() })
+          .then(() => anunta("Nota a fost salvată.")).catch(eroare);
+      }, "go"));
+    });
+    d.append(det);
+  } else {
+    const a = ale[0];
+    if (a && a.nota) d.append(el("p", "Răspunsul tău: " + a.text), el("div", "Nota: " + a.nota, "hu"), el("div", a.comentariu || ""));
+    else {
+      const t = camp("tema" + c.id, a ? a.text : "", "Scrie aici tema ta");
+      d.append(t, el("small", a ? "Trimisă. O poți modifica până primește notă." : "Netrimisă"), buton(a ? "Trimite din nou" : "Trimite tema", () => {
+        const text = t.value.trim();
+        if (!text) return anunta("Scrie tema mai întâi.");
+        const email = auth.currentUser.email, ref = colPredari.doc(c.id + "_" + email);
+        (a ? ref.update({ text, creat: Date.now() }) : ref.set({ tema: c.id, email, text, creat: Date.now() }))
+          .then(() => anunta("Tema a fost trimisă.")).catch(eroare);
+      }, "go"));
+    }
+  }
+  return d;
+};
+
+const panouDinainte = panouStudiu;
+panouStudiu = () => {
+  panouDinainte();
+  if (prof) return;
+  const deFacut = items.filter(c => c.tip === "tema" && !predari.some(x => x.tema === c.id)).length;
+  if (deFacut) zona.prepend(buton("📝 Ai " + deFacut + " teme de trimis", () => { filtru = "tema"; mergi("lectii"); arata(); }, "pdf alege"));
+};
+
+auth.onAuthStateChanged(u => {
+  if (opresteTeme) opresteTeme();
+  opresteTeme = null; predari = [];
+  Object.keys(ciorne).forEach(k => delete ciorne[k]);
+  if (!u) return;
+  opresteTeme = (prof ? colPredari : colPredari.where("email", "==", u.email)).onSnapshot(s => {
+    predari = s.docs.map(d => ({ id: d.id, ...d.data() }));
+    arata();
+  }, eroare);
+});
 </script>
 </body>
 </html>
