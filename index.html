@@ -451,5 +451,153 @@ $("login").onsubmit = e => {
 };
 $("iesi").onclick = () => auth.signOut();
 </script>
+<style>
+#studiu .joc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+#studiu .joc button{margin:0;padding:14px 8px;font-weight:700}
+#joc,#carti{display:none}
+.alege{display:block;width:100%;margin:8px 0!important;padding:14px!important}
+.perechi{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.perechi button{margin:0!important;min-height:56px}
+.perechi button[aria-pressed=true]{background:var(--green);color:var(--bg)}
+@media print{#studiu,#situatie{display:none!important}}
+</style>
+<script>
+const zona = el("section"); zona.id = "studiu";
+const situatie = el("details", "", "card"); situatie.id = "situatie";
+const lectii = el("select"); lectii.setAttribute("aria-label", "Lecția");
+$("stat").after(situatie, zona, lectii);
+
+const cheie = () => "maghiara:" + (auth.currentUser ? auth.currentUser.email : "");
+function progres() {
+  try { return JSON.parse(localStorage.getItem(cheie())) || { nivel: {}, zile: [] }; }
+  catch (e) { return { nivel: {}, zile: [] }; }
+}
+function noteaza(lista) {
+  const p = progres(), azi = new Date().toLocaleDateString("sv-SE");
+  lista.forEach(([id, ok]) => p.nivel[id] = ok ? Math.min((p.nivel[id] || 0) + 1, 3) : 0);
+  if (!p.zile.includes(azi)) p.zile.push(azi);
+  try { localStorage.setItem(cheie(), JSON.stringify(p)); } catch (e) {}
+  arata();
+}
+function serie(zile) {
+  const d = new Date(), are = () => zile.includes(d.toLocaleDateString("sv-SE"));
+  if (!are()) d.setDate(d.getDate() - 1);
+  let n = 0;
+  while (are()) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+
+const toateCuvintele = () => items.filter(c => (c.tip || "cuvant") === "cuvant");
+const vizibileVechi = vizibile;
+vizibile = () => vizibileVechi().filter(c => !lectii.value || c.lectie === lectii.value);
+lectii.onchange = () => arata();
+const amesteca = l => [...l].sort(() => Math.random() - .5);
+const deExersat = () => toateCuvintele().filter(c => !lectii.value || c.lectie === lectii.value);
+
+function fereastra(...continut) {
+  const d = el("div", "", "card");
+  d.append(...continut, buton("Închide", () => $("joaca").hidden = true));
+  $("joaca").replaceChildren(d);
+  $("joaca").hidden = false;
+}
+
+// alegere din 4 variante; cuAudio = întrebarea doar se aude
+function alegere(cuAudio) {
+  const toate = toateCuvintele(), runda = amesteca(deExersat()).slice(0, 10);
+  if (new Set(toate.map(c => c.ro)).size < 4) return anunta("Ai nevoie de cel puțin 4 cuvinte.");
+  if (!runda.length) return anunta("Lecția nu are cuvinte.");
+  let n = 0, bune = 0;
+  const rezultate = [];
+  function pas() {
+    if (n === runda.length) {
+      fereastra(el("h2", "Ai " + bune + " din " + runda.length + " corecte"));
+      return noteaza(rezultate);
+    }
+    const c = runda[n];
+    const variante = amesteca([c.ro, ...amesteca([...new Set(toate.map(x => x.ro))].filter(x => x !== c.ro)).slice(0, 3)]);
+    let raspuns = false;
+    const butoane = variante.map(v => buton(v, () => {
+      if (raspuns) return;
+      raspuns = true;
+      const ok = v === c.ro;
+      if (ok) bune++;
+      rezultate.push([c.id, ok]);
+      butoane.forEach(b => { if (b.textContent === c.ro) b.textContent = "✅ " + c.ro; });
+      if (!ok) butoane[variante.indexOf(v)].textContent = "❌ " + v;
+      setTimeout(() => { if (!$("joaca").hidden) { n++; pas(); } }, ok ? 700 : 1800);
+    }, "alege"));
+    fereastra(el("small", (n + 1) + " din " + runda.length),
+      cuAudio ? buton("🔊 Ascultă din nou", () => spune(c.hu), "go") : el("h2", c.hu),
+      ...butoane);
+    if (cuAudio) spune(c.hu);
+  }
+  pas();
+}
+
+function perechi() {
+  const runda = amesteca(deExersat()).slice(0, 5);
+  if (runda.length < 2) return anunta("Ai nevoie de cel puțin 2 cuvinte.");
+  const grila = el("div", "", "perechi"), stare = el("p", "Apasă un cuvânt, apoi traducerea lui.");
+  let ales = null, ramase = runda.length, greseli = 0;
+  const stanga = amesteca(runda), dreapta = amesteca(runda);
+  stanga.forEach((c, n) => {
+    const a = buton(c.ro, () => {
+      if (ales) ales.b.setAttribute("aria-pressed", false);
+      ales = { c, b: a };
+      a.setAttribute("aria-pressed", true);
+    });
+    const b = buton(dreapta[n].hu, () => {
+      if (!ales) return;
+      if (ales.c.hu === dreapta[n].hu) {
+        ales.b.disabled = b.disabled = true;
+        ales.b.textContent = "✅ " + ales.c.ro;
+        ales.b.setAttribute("aria-pressed", false);
+        ales = null;
+        if (!--ramase) stare.textContent = "Bravo! Greșeli: " + greseli;
+      } else { greseli++; stare.textContent = "Nu se potrivesc. Mai încearcă."; }
+    });
+    grila.append(a, b);
+  });
+  fereastra(el("h2", "Potrivește perechile"), stare, grila);
+}
+
+function scrie(lista) {
+  if (!lista.length) return anunta("Nu ai cuvinte de exersat aici.");
+  const runda = amesteca(lista).slice(0, 10);
+  ruleaza("Scrie în maghiară", runda.map(c => ({ i: c.ro, r: c.hu })),
+    (bune, rasp) => noteaza(runda.map((c, n) => [c.id, curat(c.hu) === curat(rasp[n])])));
+}
+
+function panouStudiu() {
+  const ales = lectii.value;
+  lectii.replaceChildren(el("option", "Toate lecțiile"), ...[...new Set(toateCuvintele().map(c => c.lectie))].sort().map(l => el("option", l)));
+  lectii.firstChild.value = "";
+  lectii.value = ales;
+  if (lectii.selectedIndex < 0) lectii.value = "";
+
+  const p = progres(), c = toateCuvintele();
+  const stiute = c.filter(x => p.nivel[x.id] === 3).length;
+  const grele = c.filter(x => p.nivel[x.id] === 0);
+  const cutie = el("div", "", "card"), bara = el("progress"), joc = el("div", "", "joc");
+  bara.max = c.length || 1; bara.value = stiute;
+  joc.append(buton("Alege răspunsul", () => alegere(false), "go"), buton("Perechi", perechi),
+    buton("Scrie", () => scrie(deExersat())), buton("Ascultare", () => alegere(true)),
+    buton("Cartonașe", () => $("carti").click()), buton("Greșelile mele (" + grele.length + ")", () => scrie(grele)));
+  cutie.append(el("strong", "Învață · " + serie(p.zile) + " zile la rând"),
+    el("small", "Știi bine " + stiute + " din " + c.length + " cuvinte (3 răspunsuri corecte la rând)"), bara, joc);
+  zona.replaceChildren(cutie);
+  zona.hidden = prof;
+
+  situatie.hidden = !prof;
+  const emailuri = [...new Set([...elevi, ...rez.map(x => x.email)])];
+  situatie.replaceChildren(el("summary", "Situația elevilor"), ...emailuri.map(e => {
+    const ale = rez.filter(x => x.email === e);
+    const medie = ale.length ? Math.round(ale.reduce((t, x) => t + x.corecte / x.total, 0) / ale.length * 100) : 0;
+    return el("p", e + ": " + (ale.length ? ale.length + " teste, medie " + medie + "%" : "niciun test rezolvat"));
+  }));
+}
+const arataVechi = arata;
+arata = () => { panouStudiu(); arataVechi(); };
+</script>
 </body>
 </html>
