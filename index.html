@@ -599,5 +599,91 @@ function panouStudiu() {
 const arataVechi = arata;
 arata = () => { panouStudiu(); arataVechi(); };
 </script>
+<style>
+body{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+#meniu{position:fixed;left:0;right:0;bottom:0;display:flex;gap:4px;justify-content:center;background:var(--card);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:5}
+#meniu button{flex:1;max-width:160px;border:0;font-size:.85rem;padding:6px}
+#meniu button[aria-pressed=true]{background:#1f6b45;color:#fff}
+body[data-tab=lectii] :is(#profesor,#situatie,#stat,#studiu,#cine,#unelte),
+body[data-tab=invata] :is(#profesor,#situatie,.bar,#file,#cauta,#lista,#cine,#unelte),
+body[data-tab=profesor] :is(#stat,#studiu,#lectii,.bar,#file,#cauta,#lista,#cine,#unelte),
+body[data-tab=cont] :is(#profesor,#situatie,#stat,#studiu,#lectii,.bar,#file,#cauta,#lista){display:none!important}
+@media print{#meniu{display:none!important}body[data-tab] #lista{display:block!important}}
+</style>
+<script>
+lectii.id = "lectii";
+const meniu = el("div"); meniu.id = "meniu"; meniu.hidden = true;
+document.body.append(meniu);
+function mergi(tab) {
+  document.body.dataset.tab = tab;
+  const taburi = [["lectii", "📖 Lecții"], ["invata", "🎯 Învață"], ...(prof ? [["profesor", "🧑‍🏫 Profesor"]] : []), ["cont", "👤 Cont"]];
+  meniu.replaceChildren(...taburi.map(([k, n]) => {
+    const b = buton(n, () => { mergi(k); scrollTo(0, 0); });
+    b.setAttribute("aria-pressed", k === tab);
+    return b;
+  }));
+}
+const editeazaVechi = editeaza;
+editeaza = c => { mergi("profesor"); editeazaVechi(c); };
+auth.onAuthStateChanged(u => {
+  meniu.hidden = !u;
+  if (u) mergi(prof ? "profesor" : "invata");
+  else delete document.body.dataset.tab;
+});
+
+function provocare() {
+  const toate = toateCuvintele();
+  if (new Set(toate.map(c => c.ro)).size < 4) return anunta("Ai nevoie de cel puțin 4 cuvinte.");
+  const cheieRecord = cheie() + ":record", sfarsit = Date.now() + 60000;
+  let puncte = 0, ceas;
+  const timp = el("strong");
+  const citeste = () => { try { return Number(localStorage.getItem(cheieRecord)) || 0; } catch (e) { return 0; } };
+  function tic() {
+    const ramas = Math.ceil((sfarsit - Date.now()) / 1000);
+    timp.textContent = "⏱ " + Math.max(ramas, 0) + " s · " + puncte + " puncte";
+    if ($("joaca").hidden || !timp.isConnected) return clearInterval(ceas);
+    if (ramas > 0) return;
+    clearInterval(ceas);
+    const record = Math.max(citeste(), puncte);
+    try { localStorage.setItem(cheieRecord, record); } catch (e) {}
+    fereastra(el("h2", "Timpul a expirat!"), el("p", "Ai " + puncte + " puncte. Recordul tău: " + record + "."));
+  }
+  function pas() {
+    const c = toate[Math.floor(Math.random() * toate.length)];
+    const variante = amesteca([c.ro, ...amesteca([...new Set(toate.map(x => x.ro))].filter(x => x !== c.ro)).slice(0, 3)]);
+    fereastra(timp, el("h2", c.hu), ...variante.map(v => buton(v, () => {
+      if (v === c.ro) puncte++;
+      else { puncte = Math.max(puncte - 1, 0); anunta(c.hu + " = " + c.ro); }
+      if (Date.now() < sfarsit) pas();
+    }, "alege")));
+    tic();
+  }
+  pas();
+  ceas = setInterval(tic, 500);
+}
+
+const panouVechi = panouStudiu;
+panouStudiu = () => {
+  panouVechi();
+  const c = [...toateCuvintele()].sort((a, b) => a.creat - b.creat);
+  if (!c.length) return;
+  const azi = c[Math.floor(Date.now() / 86400000) % c.length];
+  const cutie = el("div", "", "card anunt");
+  cutie.append(el("small", "Cuvântul zilei"), el("div", azi.hu, "hu"), el("div", azi.ro), buton("🔊 Ascultă", () => spune(azi.hu)));
+  zona.prepend(cutie);
+  zona.append(buton("⚡ Provocarea de 60 de secunde", provocare, "go alege"));
+};
+
+$("csv").after(buton("Copie de siguranță a cuvintelor", () => {
+  const c = toateCuvintele();
+  if (!c.length) return anunta("Nu există cuvinte încă.");
+  const celula = v => '"' + String(v).replace(/^[=+\-@]/, "'$&").replace(/"/g, '""') + '"';
+  const a = el("a");
+  a.href = URL.createObjectURL(new Blob(["\ufeff" + [["Lecția", "Română", "Maghiară"], ...c.map(x => [x.lectie, x.ro, x.hu])]
+    .map(l => l.map(celula).join(";")).join("\r\n")], { type: "text/csv" }));
+  a.download = "cuvinte-maghiara.csv";
+  a.click();
+}));
+</script>
 </body>
 </html>
